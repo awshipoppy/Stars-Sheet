@@ -23,12 +23,14 @@ const ELEMENT_COLORS = {
     mente: "#3dbf6b",
     poder: "#d9c23d",
     realidade: "#c0392b",
-    tempo: "#4c0072",
+    tempo: "#9b3dc9",
     transformacao: "#d97a3d",
     primordial: "#eeeeee",
-    nenhum: "#2b2626",
-    soberano: "#b9e8ea"
+    nenhum: "#6b5b4a"
 };
+
+// Elementos sem ícone próprio — usam o símbolo padrão (✦) no lugar da imagem.
+const ELEMENTOS_SEM_ICONE = ["primordial", "nenhum"];
 
 function getElementColor(key) {
     return ELEMENT_COLORS[key] || "#333333";

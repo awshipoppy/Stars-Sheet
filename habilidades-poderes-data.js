@@ -2,21 +2,25 @@
 // HABILIDADES-PODERES-DATA.JS — banco de dados
 // =========================================
 //
-// Banco centralizado de Habilidades e Poderes do Stars RPG. A ficha do
-// personagem (ficha.js) só CONSULTA este arquivo — nunca copia os dados
-// pra dentro da ficha. O que a ficha guarda de cada item adicionado é só
-// uma referência (o "id") mais uma anotação pessoal opcional; os dados
-// oficiais (nome, descrição, custo, requisitos...) sempre vêm daqui.
+// Banco centralizado de Habilidades e Poderes do Stars RPG. Quando o
+// jogador escolhe um item aqui pelo seletor da ficha, os dados (nome,
+// descrição, elemento, estrelas, execução, alcance, alvo, duração,
+// resistência) são copiados pra um card comum e editável na ficha —
+// depois disso não há mais vínculo com o banco; a ficha nunca
+// referencia este arquivo em tempo real.
 //
 // *** IMPORTANTE ***
 // Os itens abaixo marcados com "isExample: true" são placeholders de
 // teste para validar a estrutura — NÃO são conteúdo oficial do Stars
-// RPG. Substitua/complete pelo texto real das regras quando disponível;
-// a interface já mostra um aviso "EXEMPLO" nesses itens pra não
-// confundir ninguém.
+// RPG. Substitua/complete pelo texto real das regras quando disponível.
 //
 // Para cadastrar um item de verdade, copie o formato de um exemplo,
 // preencha com o texto oficial e REMOVA "isExample: true".
+//
+// Campos extras de PODERES (todos opcionais — se não definir, o campo
+// fica em branco pro jogador preencher depois na ficha): estrelas
+// (número de 1 a 7, o grau do poder — também vira filtro na busca),
+// execucao, alcance, alvo, duracao, resistencia.
 
 // Categorias de Habilidade. Adicionar uma nova categoria no futuro
 // (uma subclasse nova, um suplemento etc.) é só acrescentar uma entrada
@@ -32,7 +36,6 @@ const HABILIDADE_CATEGORIAS = {
 // (rituais, condições, itens...) sem quebrar o que já existe.
 const EFEITO_TIPOS = {
     habilidade: "Habilidade",
-    subclasse: "Subclasse",
     poder: "Poder Elemental"
 };
 
@@ -47,37 +50,37 @@ const HABILIDADES_DB = [
         custo: "1 PP",
         isExample: true
     },
-
-    // #region Habilidades de Duelista
     {
         id: "duelista_poder_de_ataque",
         nome: "Poder de Ataque",
         tipo: "habilidade",
         categoria: "duelista",
         descricao: "Quando faz um ataque, você pode gastar 2 PP para receber +4 no teste de ataque ou receber +2 dados de dano na rolagem. Conforme avança de nível, você pode gastar +1 PP para receber mais bônus de +2 ou +1d (veja na Tabela: Duelista). Por exemplo, em 55%, você pode gastar 4 PP para receber +2 no teste de ataque e +3d na rolagem de dano.",
+        requisitos: "Duelista, NEX 5%+",
         custo: "2 PP",
-        isExample: false
+        isExample: true
     },
     {
-        id: "duelista_alcance_abrangente",
-        nome: "Alcance Abrangente",
+        id: "especialista_conhecimento_amplo",
+        nome: "Conhecimento Amplo (exemplo)",
         tipo: "habilidade",
-        categoria: "duelista",
-        descricao: " As armas de arremesso, disparo e fogo que você empunha, aumentam em um passo em de alcance. Adicionalmente, quando realiza um ataque à distância, você recebe +1 em seu teste de ataque e +3 em sua rolagem de dano.",
-        requisitos: "-",
-        custo: "-",
-        isExample: false
+        categoria: "especialista",
+        descricao: "Placeholder de teste — o Especialista pode realizar testes de perícias em que não é treinado sem sofrer a penalidade usual de destreinado.",
+        requisitos: "Especialista, NEX 5%+",
+        custo: "—",
+        isExample: true
     },
     {
-        id: "duelista_apara_projétil",
-        nome: "Aparar Projétil",
+        id: "individualista_furia_paranormal",
+        nome: "Fúria Paranormal (exemplo)",
         tipo: "habilidade",
-        categoria: "duelista",
-        descricao: "Sua velocidade é impressionante, sendo capaz de desviar ou até anular projeteis. Quando receber um ataque a distância, você pode gastar 1 PP e uma Reação Livre para tentar aparar o projétil, diminuindo o dano em 2d6 + Destreza. Em 35%, você passa a diminuir o dano do golpe em 4d6 + Destreza e em 70% passa a diminuir em 6d6 + Destreza,",
-        requisitos: "-",
-        custo: "-",
-        isExample: false
+        categoria: "individualista",
+        descricao: "Placeholder de teste — uma vez por cena, o Individualista pode entrar em fúria, ganhando bônus em testes de Força e Fortitude por algumas rodadas.",
+        requisitos: "Individualista, NEX 10%+",
+        custo: "3 PP",
+        isExample: true
     },
+    //#region Habilidades Duelista
     {
     id: "apego_angustiado",
     nome: "Apego Angustiado",
@@ -88,6 +91,7 @@ const HABILIDADES_DB = [
     custo: "-",
     isExample: false
     },
+
     {
         id: "armadura_de_pele",
         nome: "Armadura de Pele",
@@ -626,48 +630,8 @@ const HABILIDADES_DB = [
         custo: "-",
         isExample: false
     },
-    {
-        id: "preco_de_bala",
-        nome: "A Preço de Bala",
-        tipo: "habilidade",
-        categoria: "duelista",
-        descricao: "Sendo um duelista, você já sabe os melhores lugares para indicar a compra de seus produtos, principalmente as suas preciosas munições. Todas as munições têm seu Custo reduzidos pela metade para você. Adicionalmente, escolha um tipo de munição. Armas que as usam, recebem bônus de dano adicional igual ao Custo da munição que escolheu.",
-        requisitos: "-",
-        custo: "-",
-        isExample: false
-    },
-    {
-        id: "duelista_acostumado_com_o_paranormal",
-        nome: "Acostumado com o Paranormal",
-        tipo: "habilidade",
-        categoria: "duelista",
-        descricao: "Você já viu muitas anomalias nesta vida e querendo ou não, você não pode se deixar abalar na presença delas. Você recebe RD Mental igual ao seu bônus de treinamento em Fortitude.",
-        requisitos: "-",
-        custo: "-",
-        isExample: false
-    },
-    {
-        id: "duelista_bloqueio_constante",
-        nome: "Bloqueio Constante",
-        tipo: "habilidade",
-        categoria: "duelista",
-        descricao: "Ao bloquear tantos golpes, você desenvolveu um instinto próprio que sempre usa seu próprio corpo para diminuir a letalidade de ataques. Você recebe RD a danos balísticos, de corte, de impacto e perfurante igual a sua Força. ",
-        requisitos: "experiente em Fortitude",
-        custo: "-",
-        isExample: false
-    },
-    {
-        id: "duelista_critico_brutal",
-        nome: "Crítico Brutal",
-        tipo: "habilidade",
-        categoria: "duelista",
-        descricao: "A brutalidade de seus golpes mais ferozes fez com que você ficasse vivo até aqui. Você adiciona metade do seu valor de Força em dados bônus quando realiza um golpe crítico com armas corpo a corpo. Por exemplo, caso tenha 5 de Força, você recebe +2d quando realiza um crítico. ",
-        requisitos: "30%",
-        custo: "-",
-        isExample: false
-    },
-    // #endregion
-    // #region Subclasses de Duelista
+    //#endregion
+    //#region Subclasses Duelista
     {
     id: "marca_do_cacador",
     nome: "15% - Marca do Caçador",
@@ -1205,78 +1169,8 @@ const HABILIDADES_DB = [
         requisitos: "-",
         custo: "-",
         isExample: false
-    },
-    // #endregion
-    {
-        id: "-",
-        nome: "-",
-        tipo: "habilidade",
-        categoria: "-",
-        descricao: "-",
-        requisitos: "-",
-        custo: "-",
-        isExample: false
-    },
-    {
-        id: "-",
-        nome: "-",
-        tipo: "habilidade",
-        categoria: "-",
-        descricao: "-",
-        requisitos: "-",
-        custo: "-",
-        isExample: false
-    },
-    {
-        id: "-",
-        nome: "-",
-        tipo: "habilidade",
-        categoria: "-",
-        descricao: "-",
-        requisitos: "-",
-        custo: "-",
-        isExample: false
-    },
-    {
-        id: "-",
-        nome: "-",
-        tipo: "habilidade",
-        categoria: "-",
-        descricao: "-",
-        requisitos: "-",
-        custo: "-",
-        isExample: false
-    },
-    {
-        id: "-",
-        nome: "-",
-        tipo: "habilidade",
-        categoria: "-",
-        descricao: "-",
-        requisitos: "-",
-        custo: "-",
-        isExample: false
-    },
-    {
-        id: "especialista_conhecimento_amplo",
-        nome: "Conhecimento Amplo (exemplo)",
-        tipo: "habilidade",
-        categoria: "especialista",
-        descricao: "Placeholder de teste — o Especialista pode realizar testes de perícias em que não é treinado sem sofrer a penalidade usual de destreinado.",
-        requisitos: "Especialista, NEX 5%+",
-        custo: "—",
-        isExample: true
-    },
-    {
-        id: "individualista_furia_paranormal",
-        nome: "Fúria Paranormal (exemplo)",
-        tipo: "habilidade",
-        categoria: "individualista",
-        descricao: "Placeholder de teste — uma vez por cena, o Individualista pode entrar em fúria, ganhando bônus em testes de Força e Fortitude por algumas rodadas.",
-        requisitos: "Individualista, NEX 10%+",
-        custo: "3 PP",
-        isExample: true
     }
+    //#endregion
 ];
 
 const PODERES_DB = [
@@ -1285,7 +1179,13 @@ const PODERES_DB = [
         nome: "Pele de Ferro (exemplo)",
         tipo: "poder",
         elemento: "transformacao",
+        estrelas: 1,
         descricao: "Placeholder de teste — o corpo do usuário endurece momentaneamente, concedendo bônus de Defesa até o início do próximo turno.",
+        execucao: "Reação",
+        alcance: "Pessoal",
+        alvo: "O próprio usuário",
+        duracao: "1 rodada",
+        resistencia: "—",
         requisitos: "NEX 5%+",
         custo: "2 PP",
         isExample: true
@@ -1295,7 +1195,13 @@ const PODERES_DB = [
         nome: "Sussurro Convincente (exemplo)",
         tipo: "poder",
         elemento: "mente",
+        estrelas: 3,
         descricao: "Placeholder de teste — o usuário planta uma sugestão simples na mente de um alvo próximo, que deve resistir com Vontade ou obedecer.",
+        execucao: "Ação padrão",
+        alcance: "9 metros",
+        alvo: "Uma criatura",
+        duracao: "Instantânea",
+        resistencia: "Vontade",
         requisitos: "NEX 10%+",
         custo: "3 PP",
         isExample: true
@@ -1305,7 +1211,13 @@ const PODERES_DB = [
         nome: "Passo Curto (exemplo)",
         tipo: "poder",
         elemento: "espaco",
+        estrelas: 2,
         descricao: "Placeholder de teste — o usuário se teleporta instantaneamente para um ponto visível a curta distância.",
+        execucao: "Ação padrão",
+        alcance: "9 metros",
+        alvo: "O próprio usuário",
+        duracao: "Instantânea",
+        resistencia: "—",
         requisitos: "NEX 5%+",
         custo: "2 PP",
         isExample: true
@@ -1315,7 +1227,13 @@ const PODERES_DB = [
         nome: "Fenda Menor (exemplo)",
         tipo: "poder",
         elemento: "realidade",
+        estrelas: 4,
         descricao: "Placeholder de teste — abre uma pequena fenda instável que causa dano a quem estiver por perto quando se fecha.",
+        execucao: "Ação completa",
+        alcance: "18 metros",
+        alvo: "Área de 3 metros de raio",
+        duracao: "Instantânea",
+        resistencia: "Reflexos (metade do dano)",
         requisitos: "NEX 15%+",
         custo: "4 PP",
         isExample: true

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Criação de Poderes — Stars RPG</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="ficha.css">
+    <link rel="stylesheet" href="modal.css">
+    <link rel="stylesheet" href="criacao-poderes.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="logo">
+            <span class="logo-symbol">✦</span>
+            <span>STARS RPG</span>
+        </div>
+
+        <nav id="main-nav">
+            <a href="index.html#inicio">Início</a>
+            <a href="ficha.html">Ficha</a>
+            <a href="bestiario.html">Ameaças</a>
+            <a href="criacao-poderes.html" class="nav-active">Criar Poder</a>
+        </nav>
+
+        <a href="index.html" class="character-button">
+            Voltar ao site
+        </a>
+
+        <button class="menu-button" onclick="toggleMenu()">
+            ☰
+        </button>
+
+    </header>
+
+
+    <main class="sheet-page cp-page">
+
+        <!-- ================= CABEÇALHO ================= -->
+
+        <section class="sheet-block cp-hero">
+
+            <p class="section-label">FERRAMENTA DE MESTRE E JOGADOR</p>
+            <h2>Criação de Poderes</h2>
+
+            <p class="sheet-block-hint">
+                Os poderes são habilidades que o próprio personagem desenvolveu através de sua individualidade.
+                Eles são reflexos de suas ações e personalidade manifestados dentro do mundo.
+            </p>
+
+            <p class="cp-aviso">
+                ⚠️ Esta calculadora segue o texto do <em>Novo Guia de Criação de Poderes</em> ao pé da letra.
+                Onde o guia tem uma regra ambígua ou contraditória, isso fica sinalizado na própria etapa em vez
+                de eu "resolver" sozinho — confira o guia original nesses pontos.
+            </p>
+
+        </section>
+
+
+        <!-- ================= LAYOUT: CONTADOR + ETAPAS ================= -->
+
+        <div class="cp-layout">
+
+            <!-- CONTADOR DE PONTOS (fixo) -->
+            <aside class="cp-pontos-painel" id="cp-pontos-painel">
+                <span class="cp-pontos-nivel" id="cp-pontos-nivel">☆</span>
+
+                <div class="cp-pontos-linha">
+                    <span>Pontos base</span>
+                    <span id="cp-pontos-base">30</span>
+                </div>
+                <div class="cp-pontos-linha">
+                    <span>Recebidos</span>
+                    <span id="cp-pontos-recebidos">0</span>
+                </div>
+                <div class="cp-pontos-linha">
+                    <span>Gastos</span>
+                    <span id="cp-pontos-gastos">0</span>
+                </div>
+                <div class="cp-pontos-linha cp-pontos-saldo">
+                    <span>Saldo</span>
+                    <span id="cp-pontos-saldo">30</span>
+                </div>
+
+                <p class="cp-pontos-status" id="cp-pontos-status">🟢 Poder finalizado dentro do limite.</p>
+
+                <div class="cp-pontos-detalhe" id="cp-pontos-detalhe"></div>
+            </aside>
+
+            <!-- ETAPAS -->
+            <div class="cp-etapas">
+
+                <!-- PASSO 1 — CONCEITO -->
+                <section class="cp-step" id="step-conceito">
+                    <div class="column-title-row">
+                        <h3>1. Conceito</h3>
+                        <button type="button" class="section-toggle" data-section-toggle="cp-conceito" aria-label="Minimizar">▾</button>
+                    </div>
+                    <div data-section="cp-conceito">
+                        <label class="field-group" style="max-width:none; margin-bottom:18px;">
+                            <span class="cp-label">Conceito</span>
+                            <textarea id="cp-conceito" rows="2" placeholder="Em poucas palavras, qual é a ideia do poder?"></textarea>
+                        </label>
+                        <label class="field-group" style="max-width:none;">
+                            <span class="cp-label">Descrição narrativa / possíveis efeitos</span>
+                            <textarea id="cp-descricao-narrativa" rows="4" placeholder="Descreva livremente como o poder se manifesta e o que ele pode fazer..."></textarea>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- PASSO 2 — NÍVEL -->
+                <section class="cp-step" id="step-nivel">
+                    <div class="column-title-row">
+                        <h3>2. Nível do Poder</h3>
+                        <button type="button" class="section-toggle" data-section-toggle="cp-nivel" aria-label="Minimizar">▾</button>
+                    </div>
+                    <div data-section="cp-nivel">
+                        <div class="cp-nivel-grid" id="cp-nivel-grid"></div>
+                    </div>
+                </section>
+
+                <!-- PASSO 3 — ALVO/ÁREA -->
+                <section class="cp-step" id="step-alvo">
+                    <div class="column-title-row">
+                        <h3>3. Alvo / Área</h3>
+                        <button type="button" class="section-toggle" data-section-toggle="cp-alvo" aria-label="Minimizar">▾</button>
+                    </div>
+                    <div data-section="cp-alvo" id="cp-alvo-content"></div>
+                </section>
+
+                <!-- PASSO 4 — ELEMENTO -->
+                <section class="cp-step" id="step-elemento">
+                    <div class="column-title-row">
+                        <h3>4. Elemento</h3>
+                        <button type="button" class="section-toggle" data-section-toggle="cp-elemento" aria-label="Minimizar">▾</button>
+                    </div>
+                    <div data-section="cp-elemento" id="cp-elemento-content"></div>
+                </section>
+
+                <!-- PASSO 5 — EXECUÇÃO -->
+                <section class="cp-step" id="step-execucao">
+                    <div class="column-title-row">
+                        <h3>5. Execução</h3>
+                        <button type="button" class="section-toggle" data-section-toggle="cp-execucao" aria-label="Minimizar">▾</button>
+                    </div>
+                    <div data-section="cp-execucao" id="cp-execucao-content"></div>
+                </section>
+
+                <!-- PASSO 6 — RESISTÊNCIA -->
+                <section class="cp-step" id="step-resistencia">
+                    <div class="column-title-row">
+                        <h3>6. Resistência</h3>
+                        <button type="button" class="section-toggle" data-section-toggle="cp-resistencia" aria-label="Minimizar">▾</button>
+                    </div>
+                    <div data-section="cp-resistencia" id="cp-resistencia-content"></div>
+                </section>
+
+                <!-- PASSO 7 — ALCANCE -->
+                <section class="cp-step" id="step-alcance">
+                    <div class="column-title-row">
+                        <h3>7. Alcance</h3>
+                        <button type="button" class="section-toggle" data-section-toggle="cp-alcance" aria-label="Minimizar">▾</button>
+                    </div>
+                    <div data-section="cp-alcance" id="cp-alcance-content"></div>
+                </section>
+
+                <!-- PASSO 8 — DURAÇÃO -->
+                <section class="cp-step" id="step-duracao">
+                    <div class="column-title-row">
+                        <h3>8. Duração</h3>
+                        <button type="button" class="section-toggle" data-section-toggle="cp-duracao" aria-label="Minimizar">▾</button>
+                    </div>
+                    <div data-section="cp-duracao" id="cp-duracao-content"></div>
+                </section>
+
+                <!-- PASSO 9 — EFEITOS -->
+                <section class="cp-step" id="step-efeitos">
+                    <div class="column-title-row">
+                        <h3>9. Efeitos</h3>
+                        <button type="button" class="section-toggle" data-section-toggle="cp-efeitos" aria-label="Minimizar">▾</button>
+                    </div>
+                    <div data-section="cp-efeitos">
+                        <div class="cp-efeitos-list" id="cp-efeitos-list"></div>
+                        <button type="button" class="secondary-button" id="cp-add-efeito">+ Adicionar efeito</button>
+                    </div>
+                </section>
+
+                <!-- APRIMORAMENTOS (placeholder) -->
+                <section class="cp-step cp-step-futuro" id="step-aprimoramentos">
+                    <div class="column-title-row">
+                        <h3>Aprimoramentos</h3>
+                    </div>
+                    <p class="sheet-block-hint" style="margin:0;">
+                        Ainda não implementado nesta versão — fica como próxima etapa da ferramenta.
+                        Por enquanto, monte o poder base normalmente.
+                    </p>
+                </section>
+
+                <!-- PASSO FINAL — NOME E RESULTADO -->
+                <section class="cp-step" id="step-resultado">
+                    <div class="column-title-row">
+                        <h3>Nome e Resultado Final</h3>
+                        <button type="button" class="section-toggle" data-section-toggle="cp-resultado" aria-label="Minimizar">▾</button>
+                    </div>
+                    <div data-section="cp-resultado">
+
+                        <label class="field-group" style="max-width:none; margin-bottom:10px;">
+                            <span class="cp-label">Nome do Poder</span>
+                            <input type="text" id="cp-nome" placeholder="O primeiro pensamento que surgir ao ver o poder finalizado já serve">
+                        </label>
+
+                        <div class="cp-resultado-card" id="cp-resultado-card"></div>
+
+                        <div class="cp-resultado-actions">
+                            <button type="button" class="secondary-button" id="cp-copiar-btn">Copiar</button>
+                            <button type="button" class="primary-button" id="cp-salvar-btn">Salvar na Ficha</button>
+                        </div>
+                        <p class="cp-save-note" id="cp-save-note"></p>
+                    </div>
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <footer>
+        <div class="footer-logo">✦ STARS RPG</div>
+        <div class="footer-links">
+            <a href="index.html#inicio">Site</a>
+            <a href="ficha.html">Ficha</a>
+            <a href="bestiario.html">Ameaças</a>
+        </div>
+        <p>© 2026 Stars RPG. Todos os direitos reservados.</p>
+    </footer>
+
+
+    <!-- MODAL — CONSULTAR TABELA COMPLETA -->
+    <div class="modal-overlay" id="cp-tabela-modal-overlay">
+        <div class="modal-sheet" id="cp-tabela-modal">
+            <button type="button" class="modal-close" id="cp-tabela-modal-close" aria-label="Fechar">✕</button>
+            <div id="cp-tabela-modal-content"></div>
+        </div>
+    </div>
+
+
+    <div class="roll-toast-container" id="roll-toast-container"></div>
+
+
+    <script src="script.js"></script>
+    <script src="dice.js"></script>
+    <script src="elementos.js"></script>
+    <script src="criacao-poderes-data.js"></script>
+    <script src="criacao-poderes.js"></script>
+
+</body>
+</html>

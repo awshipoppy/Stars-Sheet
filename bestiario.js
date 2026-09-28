@@ -143,7 +143,7 @@ function getFiltered() {
 // =========================================
 
 function elementoIconSrc(key) {
-    if (key === "primordial" || key === "nenhum") return null;
+    if (ELEMENTOS_SEM_ICONE.includes(key)) return null;
     return `assets/elemento-${key}.png`;
 }
 
@@ -245,10 +245,10 @@ function renderAmeacaSheet(ameaca) {
                     </div>
                 ` : ""}
                 ${pc.danoMental ? `
-                    <div class="derived-stat">
+                    <button type="button" class="derived-stat ameaca-save-btn" id="dano-mental-btn" data-dano="${escapeHtml(pc.danoMental)}">
                         <span class="derived-label">Dano Mental</span>
                         <span class="derived-value ameaca-substat-value">${escapeHtml(pc.danoMental)}</span>
-                    </div>
+                    </button>
                 ` : ""}
                 ${typeof pc.nexIgnorar === "number" ? `
                     <div class="derived-stat">
@@ -343,10 +343,10 @@ function renderAmeacaSheet(ameaca) {
     const atributosHtml = ATTRIBUTES.map(attr => {
         const value = ameaca.atributos[attr] || 0;
         return `
-            <div class="attribute-card" style="--attr-color:${ATTRIBUTE_COLORS[attr]}">
+            <button type="button" class="attribute-card" style="--attr-color:${ATTRIBUTE_COLORS[attr]}" data-save="${attr}" data-bonus="${value}">
                 <span class="attribute-label">${ATTRIBUTE_LABELS[attr]}</span>
                 <span class="attribute-value${value < 0 ? " negative" : ""}">${value}</span>
-            </div>
+            </button>
         `;
     }).join("");
 
@@ -505,9 +505,18 @@ function renderAmeacaSheet(ameaca) {
         });
     });
 
-    modalContent.querySelectorAll(".ameaca-save-btn, .ameaca-sense-btn:not(.ameaca-pericia-btn)").forEach(btn => {
+    const danoMentalBtn = document.getElementById("dano-mental-btn");
+    if (danoMentalBtn) {
+        danoMentalBtn.addEventListener("click", () => {
+            rollCustomDice(danoMentalBtn.dataset.dano, `${ameaca.nome} — Presença Caótica (dano mental)`);
+        });
+    }
+
+    modalContent.querySelectorAll(".ameaca-save-btn, .ameaca-sense-btn:not(.ameaca-pericia-btn), .ameaca-attributes-row .attribute-card").forEach(btn => {
+        if (btn.id === "dano-mental-btn") return;
+
         btn.addEventListener("click", () => {
-            const nomes = { fortitude: "Fortitude", reflexos: "Reflexos", vontade: "Vontade", iniciativa: "Iniciativa", percepcao: "Percepção" };
+            const nomes = { ...ATTRIBUTE_LABELS, fortitude: "Fortitude", reflexos: "Reflexos", vontade: "Vontade", iniciativa: "Iniciativa", percepcao: "Percepção" };
             const chave = btn.dataset.save;
             performRoll(`${ameaca.nome} — ${nomes[chave] || chave}`, Number(btn.dataset.bonus) || 0);
         });

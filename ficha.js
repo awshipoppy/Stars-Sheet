@@ -623,65 +623,33 @@ function renderAbilities() {
 
     state.abilities.forEach((ability, index) => {
         const card = document.createElement("div");
+        card.className = "ability-card";
         card.dataset.index = index;
 
         const collapsed = !!ability.collapsed;
 
-        // Itens antigos (de antes deste sistema existir) não têm "origem" —
-        // continuam tratados como personalizados, sem perder nada.
-        if (ability.origem === "database") {
-            const dados = getEfeitoPorId(ability.habilidadeId);
-            card.className = "ability-card efeito-db-card";
-
-            if (!dados) {
-                card.innerHTML = `
-                    <p class="empty-state">Habilidade não encontrada no banco (id: ${escapeHtml(ability.habilidadeId || "?")}).</p>
-                    <button type="button" class="ability-remove" aria-label="Remover habilidade">✕</button>
-                `;
-            } else {
-                card.innerHTML = `
-                    <div class="ability-header">
-                        <div class="efeito-db-title">
-                            <span class="efeito-badge efeito-badge-sistema">Sistema</span>
-                            ${dados.isExample ? `<span class="efeito-badge efeito-badge-exemplo">Exemplo</span>` : ""}
-                            <h4>${escapeHtml(dados.nome)}</h4>
-                            <span class="efeito-db-meta">${escapeHtml(HABILIDADE_CATEGORIAS[dados.categoria] || dados.categoria)}</span>
-                        </div>
-                    </div>
-                    <p class="efeito-db-desc${collapsed ? " is-hidden" : ""}">${escapeHtml(dados.descricao || "")}</p>
-                    <p class="efeito-db-submeta${collapsed ? " is-hidden" : ""}">Requisitos: ${escapeHtml(dados.requisitos || "—")} · Custo: ${escapeHtml(dados.custo || "—")}</p>
-                    <label class="efeito-anotacao${collapsed ? " is-hidden" : ""}">Anotação pessoal
-                        <input type="text" class="ability-anotacao" placeholder="Ex: aprendi com o Mestre X" value="${escapeHtml(ability.anotacao || "")}">
-                    </label>
-                    <button type="button" class="ability-toggle" aria-label="${collapsed ? "Mostrar" : "Ocultar"} descrição">${collapsed ? "▸" : "▾"}</button>
-                    <button type="button" class="ability-remove" aria-label="Remover habilidade">✕</button>
-                `;
-            }
-        } else {
-            card.className = "ability-card";
-            card.innerHTML = `
-                <div class="ability-header">
-                    <input
-                        type="text"
-                        class="ability-title"
-                        placeholder="Nome da habilidade"
-                        value="${escapeHtml(ability.title || "")}"
-                    >
-                    <input
-                        type="text"
-                        class="ability-source"
-                        placeholder="Fonte"
-                        value="${escapeHtml(ability.source || "")}"
-                    >
-                </div>
-                <textarea
-                    class="ability-desc${collapsed ? " is-hidden" : ""}"
-                    placeholder="Descreva o que essa habilidade faz..."
-                >${escapeHtml(ability.desc || "")}</textarea>
-                <button type="button" class="ability-toggle" aria-label="${collapsed ? "Mostrar" : "Ocultar"} descrição">${collapsed ? "▸" : "▾"}</button>
-                <button type="button" class="ability-remove" aria-label="Remover habilidade">✕</button>
-            `;
-        }
+        card.innerHTML = `
+            <div class="ability-header">
+                <input
+                    type="text"
+                    class="ability-title"
+                    placeholder="Nome da habilidade"
+                    value="${escapeHtml(ability.title || "")}"
+                >
+                <input
+                    type="text"
+                    class="ability-source"
+                    placeholder="Fonte"
+                    value="${escapeHtml(ability.source || "")}"
+                >
+            </div>
+            <textarea
+                class="ability-desc${collapsed ? " is-hidden" : ""}"
+                placeholder="Descreva o que essa habilidade faz..."
+            >${escapeHtml(ability.desc || "")}</textarea>
+            <button type="button" class="ability-toggle" aria-label="${collapsed ? "Mostrar" : "Ocultar"} descrição">${collapsed ? "▸" : "▾"}</button>
+            <button type="button" class="ability-remove" aria-label="Remover habilidade">✕</button>
+        `;
 
         abilitiesList.appendChild(card);
     });
@@ -708,97 +676,58 @@ function renderPowers() {
         const card = document.createElement("div");
         card.dataset.index = index;
 
-        if (power.origem === "database") {
-            const dados = getEfeitoPorId(power.poderId);
-            const elementColor = dados ? getElementColor(dados.elemento) : "#333";
-            card.className = "power-card efeito-db-card";
-            card.style.setProperty("--element-color", elementColor);
+        const elementColor = power.element ? getElementColor(power.element) : "#333";
+        card.className = "power-card";
+        card.style.setProperty("--element-color", elementColor);
 
-            if (!dados) {
-                card.innerHTML = `
-                    <p class="empty-state">Poder não encontrado no banco (id: ${escapeHtml(power.poderId || "?")}).</p>
-                    <button type="button" class="power-remove" aria-label="Remover poder">✕</button>
-                `;
-            } else {
-                const stars = Array.from({ length: 7 }, (_, i) => {
-                    const value = i + 1;
-                    const filled = value <= (Number(power.stars) || 0);
-                    return `<button type="button" class="power-star${filled ? " filled" : ""}" data-value="${value}" aria-label="Grau ${value}">★</button>`;
-                }).join("");
+        const stars = Array.from({ length: 7 }, (_, i) => {
+            const value = i + 1;
+            const filled = value <= (Number(power.stars) || 0);
+            return `<button type="button" class="power-star${filled ? " filled" : ""}" data-value="${value}" aria-label="Grau ${value}">★</button>`;
+        }).join("");
 
-                card.innerHTML = `
-                    <div class="power-header">
-                        <div class="efeito-db-title">
-                            <span class="efeito-badge efeito-badge-sistema">Sistema</span>
-                            ${dados.isExample ? `<span class="efeito-badge efeito-badge-exemplo">Exemplo</span>` : ""}
-                            <h4>${escapeHtml(dados.nome)}</h4>
-                            <span class="efeito-db-meta">${escapeHtml(ELEMENT_LABELS[dados.elemento] || dados.elemento)}</span>
-                        </div>
-                        <div class="power-stars">${stars}</div>
-                    </div>
-                    <p class="efeito-db-desc${collapsed ? " is-hidden" : ""}">${escapeHtml(dados.descricao || "")}</p>
-                    <p class="efeito-db-submeta${collapsed ? " is-hidden" : ""}">Requisitos: ${escapeHtml(dados.requisitos || "—")} · Custo: ${escapeHtml(dados.custo || "—")}</p>
-                    <label class="efeito-anotacao${collapsed ? " is-hidden" : ""}">Anotação pessoal
-                        <input type="text" class="power-anotacao" placeholder="Ex: aprendi com o Mestre X" value="${escapeHtml(power.anotacao || "")}">
-                    </label>
-                    <button type="button" class="power-toggle" aria-label="${collapsed ? "Mostrar" : "Ocultar"} descrição">${collapsed ? "▸" : "▾"}</button>
-                    <button type="button" class="power-remove" aria-label="Remover poder">✕</button>
-                `;
-            }
-        } else {
-            const elementColor = power.element ? getElementColor(power.element) : "#333";
-            card.className = "power-card";
-            card.style.setProperty("--element-color", elementColor);
+        card.innerHTML = `
+            <div class="power-header">
+                <input
+                    type="text"
+                    class="power-title"
+                    placeholder="Nome do poder"
+                    value="${escapeHtml(power.title || "")}"
+                >
+                <div class="power-stars">${stars}</div>
+            </div>
 
-            const stars = Array.from({ length: 7 }, (_, i) => {
-                const value = i + 1;
-                const filled = value <= (Number(power.stars) || 0);
-                return `<button type="button" class="power-star${filled ? " filled" : ""}" data-value="${value}" aria-label="Grau ${value}">★</button>`;
-            }).join("");
+            <div class="power-fields-grid${collapsed ? " is-hidden" : ""}">
+                <label>Elemento
+                    <select class="power-element" data-element="${power.element || ""}">
+                        <option value="">Selecione</option>
+                        ${Object.entries(ELEMENT_LABELS).map(([key, label]) =>
+                            `<option value="${key}" ${power.element === key ? "selected" : ""}>${label}</option>`
+                        ).join("")}
+                    </select>
+                </label>
+                <label>Execução
+                    <input type="text" class="power-execucao" value="${escapeHtml(power.execucao || "")}">
+                </label>
+                <label>Alcance
+                    <input type="text" class="power-alcance" value="${escapeHtml(power.alcance || "")}">
+                </label>
+                <label>Alvo ou Área
+                    <input type="text" class="power-alvo" value="${escapeHtml(power.alvo || "")}">
+                </label>
+                <label>Duração
+                    <input type="text" class="power-duracao" value="${escapeHtml(power.duracao || "")}">
+                </label>
+                <label>Resistência
+                    <input type="text" class="power-resistencia" value="${escapeHtml(power.resistencia || "")}">
+                </label>
+            </div>
 
-            card.innerHTML = `
-                <div class="power-header">
-                    <input
-                        type="text"
-                        class="power-title"
-                        placeholder="Nome do poder"
-                        value="${escapeHtml(power.title || "")}"
-                    >
-                    <div class="power-stars">${stars}</div>
-                </div>
+            <textarea class="power-desc${collapsed ? " is-hidden" : ""}" placeholder="Descrição do poder...">${escapeHtml(power.desc || "")}</textarea>
 
-                <div class="power-fields-grid${collapsed ? " is-hidden" : ""}">
-                    <label>Elemento
-                        <select class="power-element" data-element="${power.element || ""}">
-                            <option value="">Selecione</option>
-                            ${Object.entries(ELEMENT_LABELS).map(([key, label]) =>
-                                `<option value="${key}" ${power.element === key ? "selected" : ""}>${label}</option>`
-                            ).join("")}
-                        </select>
-                    </label>
-                    <label>Execução
-                        <input type="text" class="power-execucao" value="${escapeHtml(power.execucao || "")}">
-                    </label>
-                    <label>Alcance
-                        <input type="text" class="power-alcance" value="${escapeHtml(power.alcance || "")}">
-                    </label>
-                    <label>Alvo ou Área
-                        <input type="text" class="power-alvo" value="${escapeHtml(power.alvo || "")}">
-                    </label>
-                    <label>Duração
-                        <input type="text" class="power-duracao" value="${escapeHtml(power.duracao || "")}">
-                    </label>
-                    <label>Resistência
-                        <input type="text" class="power-resistencia" value="${escapeHtml(power.resistencia || "")}">
-                    </label>
-                </div>
-
-                <textarea class="power-desc${collapsed ? " is-hidden" : ""}" placeholder="Descrição do poder...">${escapeHtml(power.desc || "")}</textarea>
-
-                <button type="button" class="power-toggle" aria-label="${collapsed ? "Mostrar" : "Ocultar"} descrição">${collapsed ? "▸" : "▾"}</button>
-                <button type="button" class="power-remove" aria-label="Remover poder">✕</button>
-            `;
-        }
+            <button type="button" class="power-toggle" aria-label="${collapsed ? "Mostrar" : "Ocultar"} descrição">${collapsed ? "▸" : "▾"}</button>
+            <button type="button" class="power-remove" aria-label="Remover poder">✕</button>
+        `;
 
         powersList.appendChild(card);
     });
@@ -1303,8 +1232,6 @@ abilitiesList.addEventListener("input", (e) => {
         state.abilities[index].source = e.target.value;
     } else if (e.target.classList.contains("ability-desc")) {
         state.abilities[index].desc = e.target.value;
-    } else if (e.target.classList.contains("ability-anotacao")) {
-        state.abilities[index].anotacao = e.target.value;
     }
 
     saveState();
@@ -1377,11 +1304,6 @@ powersList.addEventListener("input", (e) => {
             saveState();
             return;
         }
-    }
-
-    if (e.target.classList.contains("power-anotacao")) {
-        state.powers[index].anotacao = e.target.value;
-        saveState();
     }
 });
 
@@ -1623,7 +1545,7 @@ diceCustomInput.addEventListener("keydown", (e) => {
 // completos (nome, descrição, custo...) são sempre lidos de
 // habilidades-poderes-data.js na hora de renderizar.
 
-const pickerState = { tipo: "habilidade", termo: "", filtro: "todos", view: "lista" };
+const pickerState = { tipo: "habilidade", termo: "", filtro: "todos", filtroEstrelas: "todas", view: "lista" };
 
 function abrirEfeitoModal() {
     efeitoModalOverlay.classList.add("is-open");
@@ -1639,6 +1561,7 @@ function openEfeitoPicker(tipo) {
     pickerState.tipo = tipo;
     pickerState.termo = "";
     pickerState.filtro = "todos";
+    pickerState.filtroEstrelas = "todas";
     pickerState.view = "lista";
     renderEfeitoModal();
     abrirEfeitoModal();
@@ -1655,6 +1578,10 @@ function getEfeitosFiltrados() {
         if (pickerState.filtro !== "todos") {
             const chaveFiltro = pickerState.tipo === "habilidade" ? item.categoria : item.elemento;
             if (chaveFiltro !== pickerState.filtro) return false;
+        }
+
+        if (pickerState.tipo === "poder" && pickerState.filtroEstrelas !== "todas") {
+            if (Number(item.estrelas) !== Number(pickerState.filtroEstrelas)) return false;
         }
 
         if (termo) {
@@ -1709,7 +1636,7 @@ function renderEfeitoLista() {
                     ${lista.map(item => `
                         <button type="button" class="efeito-picker-item" data-id="${item.id}">
                             <span>${escapeHtml(item.nome)}</span>
-                            ${item.isExample ? `<span class="efeito-badge efeito-badge-exemplo">Exemplo</span>` : ""}
+                            ${(tipo === "poder" && item.estrelas) ? `<span class="efeito-item-estrelas">${"★".repeat(item.estrelas)}</span>` : ""}
                         </button>
                     `).join("")}
                 </div>
@@ -1727,6 +1654,13 @@ function renderEfeitoLista() {
                 <option value="todos">${filtroLabel}: Todos</option>
                 ${filtroOptions.map(([key, label]) => `<option value="${key}" ${pickerState.filtro === key ? "selected" : ""}>${escapeHtml(label)}</option>`).join("")}
             </select>
+
+            ${tipo === "poder" ? `
+                <select id="efeito-filtro-estrelas">
+                    <option value="todas">Estrelas: Todas</option>
+                    ${[1, 2, 3, 4, 5, 6, 7].map(n => `<option value="${n}" ${String(pickerState.filtroEstrelas) === String(n) ? "selected" : ""}>${n} estrela${n > 1 ? "s" : ""}</option>`).join("")}
+                </select>
+            ` : ""}
         </div>
 
         <div class="efeito-picker-groups">
@@ -1753,6 +1687,14 @@ function renderEfeitoLista() {
         pickerState.filtro = e.target.value;
         renderEfeitoLista();
     });
+
+    const filtroEstrelasEl = document.getElementById("efeito-filtro-estrelas");
+    if (filtroEstrelasEl) {
+        filtroEstrelasEl.addEventListener("change", (e) => {
+            pickerState.filtroEstrelas = e.target.value;
+            renderEfeitoLista();
+        });
+    }
 
     efeitoModalContent.querySelectorAll(".efeito-picker-item").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -1782,19 +1724,38 @@ function renderEfeitoPreview() {
         ? (HABILIDADE_CATEGORIAS[item.categoria] || item.categoria)
         : (ELEMENT_LABELS[item.elemento] || item.elemento);
 
+    const estrelasHtml = (tipo === "poder" && item.estrelas) ? `
+        <div class="power-stars" style="margin-bottom:16px;">
+            ${Array.from({ length: 7 }, (_, i) => `<span class="power-star${i < item.estrelas ? " filled" : ""}" style="pointer-events:none; color:${i < item.estrelas ? getElementColor(item.elemento) : "#333"};">★</span>`).join("")}
+        </div>
+    ` : "";
+
+    const camposCurtos = tipo === "poder"
+        ? [["Execução", item.execucao], ["Alcance", item.alcance], ["Alvo ou Área", item.alvo], ["Duração", item.duracao], ["Resistência", item.resistencia]].filter(([, v]) => v)
+        : [];
+
+    const camposCurtosHtml = camposCurtos.length > 0 ? `
+        <div class="power-fields-grid" style="margin-top:18px;">
+            ${camposCurtos.map(([label, valor]) => `
+                <label>${escapeHtml(label)}
+                    <input type="text" value="${escapeHtml(valor)}" disabled>
+                </label>
+            `).join("")}
+        </div>
+    ` : "";
+
     efeitoModalContent.innerHTML = `
         <button type="button" class="ghost-button" id="efeito-voltar-btn" style="margin-bottom:25px;">← Voltar</button>
 
         <div class="efeito-preview">
-            <div class="efeito-db-title" style="margin-bottom:10px;">
-                <span class="efeito-badge efeito-badge-sistema">Sistema</span>
-                ${item.isExample ? `<span class="efeito-badge efeito-badge-exemplo">Exemplo</span>` : ""}
-            </div>
             <h2 style="font-family:'Cinzel',serif; font-size:26px; margin-bottom:6px;">${escapeHtml(item.nome)}</h2>
-            <p class="efeito-db-meta" style="margin-bottom:20px;">${escapeHtml(rotulo)}</p>
+            <p class="efeito-db-meta" style="margin-bottom:16px;">${escapeHtml(rotulo)}</p>
 
-            <p style="color:#bbb; font-size:14px; line-height:1.7; margin-bottom:18px;">${escapeHtml(item.descricao || "")}</p>
-            <p class="efeito-db-submeta">Requisitos: ${escapeHtml(item.requisitos || "—")} · Custo: ${escapeHtml(item.custo || "—")}</p>
+            ${estrelasHtml}
+
+            <p style="color:#bbb; font-size:14px; line-height:1.7;">${escapeHtml(item.descricao || "")}</p>
+
+            ${camposCurtosHtml}
         </div>
 
         <div class="efeito-picker-footer">
@@ -1808,12 +1769,25 @@ function renderEfeitoPreview() {
     });
 
     document.getElementById("efeito-adicionar-btn").addEventListener("click", () => {
+        // vira um card comum e totalmente editável, só pré-preenchido —
+        // a partir daqui não tem mais nenhum vínculo com o banco
         if (tipo === "habilidade") {
-            state.abilities.push({ origem: "database", habilidadeId: item.id, anotacao: "", collapsed: false });
+            state.abilities.push({ title: item.nome, source: "", desc: item.descricao || "", collapsed: false });
             saveState();
             renderAbilities();
         } else {
-            state.powers.push({ origem: "database", poderId: item.id, stars: 0, anotacao: "", collapsed: false });
+            state.powers.push({
+                title: item.nome,
+                stars: Number(item.estrelas) || 0,
+                element: item.elemento || "",
+                execucao: item.execucao || "",
+                alcance: item.alcance || "",
+                alvo: item.alvo || "",
+                duracao: item.duracao || "",
+                resistencia: item.resistencia || "",
+                desc: item.descricao || "",
+                collapsed: false
+            });
             saveState();
             renderPowers();
         }

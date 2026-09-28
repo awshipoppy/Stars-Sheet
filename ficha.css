@@ -1509,6 +1509,16 @@
     background: #111;
 }
 
+.efeito-item-estrelas {
+    color: #d9c23d;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+    flex-shrink: 0;
+}
+
 .efeito-picker-footer {
     display: flex;
 
@@ -1871,14 +1881,8 @@
     border-color: #555;
 }
 
-.power-element[data-element="alma"] { --element-color: #3dc7c9; }
-.power-element[data-element="espaco"] { --element-color: #1e5fd9; }
-.power-element[data-element="mente"] { --element-color: #3dbf6b; }
-.power-element[data-element="poder"] { --element-color: #d9c23d; }
-.power-element[data-element="realidade"] { --element-color: #c0392b; }
-.power-element[data-element="tempo"] { --element-color: #9b3dc9; }
-.power-element[data-element="transformacao"] { --element-color: #d97a3d; }
-.power-element[data-element="primordial"] { --element-color: #eeeeee; }
+/* a cor de cada elemento é aplicada via JS (getElementColor, em elementos.js)
+   diretamente no .power-card — não precisa de regra fixa por elemento aqui */
 
 .power-desc {
     display: block;

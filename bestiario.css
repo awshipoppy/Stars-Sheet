@@ -499,12 +499,36 @@
 .ameaca-attributes-row .attribute-card {
     min-width: 0;
 
-    cursor: default;
+    width: 100%;
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.ameaca-attributes-row .attribute-card:hover {
+    border-color: #444;
+}
+
+.ameaca-attributes-row .attribute-card:hover .attribute-value {
+    color: var(--attr-color, #eee);
 }
 
 .ameaca-attributes-row .attribute-label {
     overflow: hidden;
     text-overflow: ellipsis;
+
+    font-size: 10px;
+}
+
+.ameaca-attributes-row .attribute-value {
+    font-size: 22px;
+}
+
+#ameaca-pv-current {
+    width: 80px;
 }
 
 .ameaca-attacks-list,

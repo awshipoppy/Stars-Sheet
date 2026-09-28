@@ -55,6 +55,62 @@ function getVdTier(vd) {
 }
 
 const AMEACAS = [
+    //Arrependido
+    {
+        id: "arrependido",
+        nome: "Arrependido",
+        vd: 20,
+        categoria: "comum",
+        elemento: "tempo",
+        presencaCaotica: {dt: 7, danoMental: "2d6", nexIgnorar: 15},
+        tipo: "Anomalia",
+        tamanho: "Médio",
+        descricao: "Um ser que busca consertar seus erros na sua antiga vida, que fora arrancado pela terrível passagem de tempo e que nunca irá voltar.",
+        pv: 30,
+        defesa: 10,
+        deslocamento: "9m - 6q Voo",
+        resistencias: "Corte, Impacto, Perfurante e Tempo 20",
+        vulnerabilidades: "Balístico e Realidade",
+        testesResistencia: { fortitude: 5, reflexos: 1, vontade: -3 },
+        sentidos: { iniciativa: 5, percepcao: 5},
+        atributos: {forca: 0,
+            destreza: 3,
+            constituicao: -1,
+            poder: 2,
+            inteligencia: 4,
+            sabedoria: 3,
+            carisma: 3
+        },
+        acoes: [
+            {
+                nome: "PADRÃO - ",
+                bonus: 5,
+                dano: "",
+                descricao: ""
+            },
+            {
+                nome: "PADRÃO - Garras",
+                bonus: 4,
+                dano: "1d4+5",
+                descricao: "Dano de Corte"
+            },
+            {
+                nome: "LIVRE - Deslocar Cronologia",
+                descricao: "– Quando acerta um golpe com garras, o alvo deve fazer um teste de Fortitude (DT 8) ou ficará Imóvel até o fim de seu próximo turno."
+            },
+            {
+                nome: "PADRÃO - Decadência",
+                dano: "2d8+2",
+                descricao: "O Arruinado toca em um alvo adjacente e faz com que a doença atemporal surjam nele, fazendo-o sofrer 2d8+2 de dano de Tempo (Fortitude DT 8 reduz o dano à metade)."
+            }
+        ],
+        habilidades: [
+            {
+                nome:"PRESO NO PASSADO",
+                descricao: "O Arrependido é incapaz de se livrar da existência, se prendendo a ideia de que pode mudar o que já aconteceu. Se chegar a 0 Pontos de Vida, vira um ponto de energia de tempo, o Arrependido volta com seus PV maximizados após 3 rodadas se o ponto de energia não sofrer dano de Realidade ou Balístico."
+            }
+        ]
+    },
     //Assassino
     {
         id: "assassino",
@@ -496,6 +552,86 @@ const AMEACAS = [
             }
         ]
     },
+    //Enganchado
+    {
+        id: "enganchado",
+        nome: "Enganchado",
+        vd: 180,
+        categoria: "desafio",
+        elemento: "realidade",
+        tipo: "Anomalia",
+        tamanho: "Enorme",
+        presencaCaotica: {danoMental: "6d6", dt: 14, nexIgnorar: 55},
+        descricao: "Torneios e campeonatos nos tempos antigos eram coisas glorificadas e honradas, porém pouco se falava do amontoado de corpos que eram deixados para trás após todas as lutas sangrentas e brutais. Por conta do pouco cuidado e respeito que esses guerreiros com pouca “honra” tinham quando mortos, eles se moldaram e as carnes de seus corpos se juntaram em uma espécie de monstro imparável que tem como principal característica uma arma no lugar do braço, lanças, espadas, marretas, porém hoje apenas o conhecemos como Enganchado.",
+        pv: 400,
+        defesa: 14,
+        deslocamento: "9m - 6q",
+        resistencias: "Balístico, Impacto, Perfurante e Realidade 20",
+        vulnerabilidades: "Espaço",
+        testesResistencia: { fortitude: 11, reflexos: 7, vontade: 3 },
+        sentidos: { iniciativa: 7, percepcao: 3},
+        pericias: [
+            {nome: "Atletismo", bonus:12}
+        ],
+        atributos: {forca: 6,
+            destreza: 5,
+            constituicao: 5,
+            poder: 3,
+            inteligencia: -2,
+            sabedoria: 0,
+            carisma: 0
+        },
+        acoes: [
+            {
+                nome: "PADRÃO - Pancada X3",
+                bonus: 14,
+                dano: "4d8+20",
+                descricao: "Dano de Impacto"
+            },
+            {
+                nome: "PADRÃO - Gancho X3",
+                bonus: 16,
+                dano: "3d12+15",
+                descricao: "Dano de Realidade"
+            },
+            {
+                nome: "LIVRE - Afundar",
+                dano: "4d6",
+                descricao: "Caso tenha acertado um golpe com Pancada, o alvo deve fazer um teste de Fortitude (DT 12) ou é empurrado a 9m, sofre 4d6 de dano de Impacto e fica Caído. Um personagem que passe é empurrado apenas 4,5m, sofre metade do dano e evita a condição."
+            },
+            {
+                nome: "LIVRE - Enganchar",
+                bonus: 17,
+                dano: "4d6+4",
+                descricao: "Caso tenha acertado um golpe com Gancho, o Enganchado pode fazer com que o alvo faça um teste de Luta contra o seu próprio teste, caso falhe, o alvo está agarrado e no início de seus turnos sofre 4d6+4 de dano de Realidade. O alvo pode gastar uma ação padrão e um teste de força (DT 12) para tentar sair do gancho, onde também sofre 2d6+2 de dano de Realidade, outros seres de foras podem tentar retirar o alvo com o mesmo teste e dificuldade."
+            },
+            {
+                nome: "PADRÃO - Engolir",
+                bonus: 19,
+                dano: "10d10",
+                descricao: "Caso o Enganchado esteja agarrando algum alvo, pode engoli-lo. O Enganchado faz um teste de ataque contra o alvo, caso passe, o alvo sofre o dano de Gancho e está engolido, onde ficara cego e paralisado, tendo cobertura total sobre ataques e outros efeitos que afetam o Enganchado e todo início de turno, sofre 10d10 de dano de Realidade. Caso o Enganchado sofra 50 de dano em um único turno por um ser, ele cospe quem estava engolindo e caso o Enganchado morra, quem estava engolido perde a condição de paralisado e pode escapar gastando 6m de deslocamento."
+            },
+            {
+                nome: "COMPLETA - Onda Sangrenta",
+                dano: "4d6+4",
+                descricao: "O Enganchado usa seu gancho para girar rapidamente e destruir tudo aquilo que está ao seu redor. Todos os alvos em alcance curto têm de fazer um teste de Reflexos (DT 12) ou sofrem 4d6+4 de dano de Realidade e ficam Sangrando, um teste bem sucedido diminui o dano pela metade e evita a condição."
+            },
+            {
+                nome: "UMA AÇÃO INJUSTA",
+                descricao: "Uma vez por rodada, o Enganchado pode atacar com Pancada ou Gancho como uma ação injusta."
+            }
+        ],
+        habilidades: [
+            {
+                nome:"ESCAPAR DA DESTRUIÇÃO",
+                descricao: "Para cada pessoa que o Enganchado matar em uma cena, ele pode escolher passar automaticamente em um teste de resistência a sua escolha."
+            },
+            {
+                nome:"SANGUE FORTALECEDOR",
+                descricao: "O Enganchado está sempre se regenerando. Ele possui Cura Acelarada 10/Espaço."
+            }
+        ]
+    },
     //Entulhobo
     {
         id: "entulhobo",
@@ -578,6 +714,63 @@ const AMEACAS = [
             {
                 nome:"TRALHA PROTETIVA",
                 descricao: "O entulho presente no Entulhobo o protege em algumas situações complicadas. Três vezes por cena, quando realiza um teste de resistência, pode escolher elevar o teste em um nível, porém perde 10 PV."
+            }
+        ]
+    },
+    //Escutado
+    {
+        id: "escutado",
+        nome: "Escutado",
+        vd: 180,
+        categoria: "calamidade",
+        elemento: "alma",
+        elementosComplementares: ["transformacao", "poder"],
+        tipo: "Anomalia",
+        tamanho: "Média",
+        descricao: "Originado de alguém que escutou a “Melodia Espiral”, uma música paranormal proibida capaz de enlouquecer completamente alguém que a ouve por completo - o escutado é um corpo humanoide retorcido e magro. Essa criatura anda de forma quadrúpede e bizarramente invertida, com uma cabeça capaz de se desprender do corpo original deixando um rastro de Lodo vomitado.",
+        presencaCaotica: {dt: 14, nexIgnorar: 55, danoMental:"6d6"},
+        pv: 300,
+        defesa: 16,
+        deslocamento: "12m - 8q",
+        resistencias: "Dano",
+        vulnerabilidades: "Mente",
+        testesResistencia: { fortitude: 3, reflexos: 9, vontade: 6 },
+        sentidos: { iniciativa: 8, percepcao: 6},
+        atributos: {forca: 2,
+            destreza: 5,
+            constituicao: 4,
+            poder: 0,
+            inteligencia: 0,
+            sabedoria: 3,
+            carisma: 0
+        },
+        acoes: [
+            {
+                nome: "PADRÃO - Mordida X3",
+                bonus: 10,
+                dano: "4d6+10",
+                descricao: "Dano de Perfuração"
+            },
+            {
+                nome: "PADRÃO - Cabeça Arremessada",
+                bonus: 10,
+                dano: "2d12",
+                descricao: "Dano de Impacto"
+            },
+            {
+                nome: "PADRÃO - Vomitar Lodo",
+                dano: "4d10+10",
+                descricao: "Apenas uma vez por cópia de Escutado, ele pode disparar uma enorme massa de lodo agonizante em um alvo em alcance Curto, que sofre 4d10+10 pontos de dano de Alma e fica Lento até o fim da cena (Reflexos DT 14 reduz o dano à metade e evita condição)."
+            }
+        ],
+        habilidades: [
+            {
+                nome:"MULTIPLICÃO MELÓDICA",
+                descricao: "No início do turno do Escutado, se ele está ouvindo a melodia de sua criação, manifesta sua cópia em um ponto a sua escolha em alcance curto. A cópia possui 150 PV, não tem imunidade a dano e age junto com o Escutado original, a partir do próximo turno dele. As cópias também possuem essa habilidade, gerando novas cópias caso aplicável."
+            },
+            {
+                nome:"VERDADE ABSOLUTA",
+                descricao: "Tocar a melodia do Escutado exige gastar uma ação padrão e passar em um teste de Atuação (DT 12) por rodada, ou ligar um aparelho como um rádio ou celular que possua essa música. Enquanto a melodia estiver tocando, o escutado ficará se multiplicando. Porém, se escutar por 4 rodadas ininterruptas, perde sua imunidade a dano até o fim da cena e pode enfim ser derrotado."
             }
         ]
     },
@@ -696,6 +889,89 @@ const AMEACAS = [
                 nome:"RESISILIÊNCIA DO CAMPO",
                 descricao: "Acostumado a resolver os perrengues do dia a dia com as próprias mãos e com a paciência exigida pela natureza, o fazendeiro pode usar Manufatura (fazendeiro) no lugar de perícias baseadas em Força ou Sabedoria."
             }
+        ]
+    },
+    //Lobo Mau
+    {
+        id: "lobomau",
+        nome: "Lobo Mau",
+        vd: 160,
+        categoria: "desafio",
+        elemento: "realidade",
+        elementosComplementares: ["mente","transformacao"],
+        tipo: "Anomalia",
+        tamanho: "Médio",
+        descricao: "A pequena garota, chapeuzinho vermelho, uma vez foi entregar doces para sua vó doente, onde descobriu que um lobo mau havia a devorado, até que um corajoso caçador chegou e salvou ambas, é isso que as pessoas dizem... mas a verdade está bem longe disso.",
+        pv: 350,
+        defesa: 14,
+        deslocamento: "9m - 6q",
+        presencaCaotica: {danoMental: "5d8", dt: 9, nexIgnorar: 50},
+        resistencias: "Físico 15 e Realidade, Mente e Transformação 25",
+        vulnerabilidades: "Espaço",
+        testesResistencia: { fortitude: 8, reflexos: 3, vontade: 4 },
+        sentidos: { iniciativa: 7, percepcao: 5, outros: "Percepção às Cegas (Longo), Faro"},
+        pericias: [
+            {nome: "Enganação", bonus:8}
+        ],
+        atributos: {forca: 4,
+            destreza: 3,
+            constituicao: 2,
+            poder: 0,
+            inteligencia: 1,
+            sabedoria: 1,
+            carisma: 2
+        },
+        acoes: [
+            {
+                nome: "PADRÃO - Garras X2",
+                bonus: 14,
+                dano: "2d10+5",
+                descricao: "Dano de Corte"
+            },
+            {
+                nome: "PADRÃO - Mordida X2",
+                bonus: 12,
+                dano: "3d12+5",
+                descricao: "Dano de Perfuração"
+            },
+            {
+                nome: "LIVRE - Abocanhar",
+                descricao: "Quando o lobo mau acerta um ataque com sua mordida, ele pode tentar agarrar o alvo com sua boca (+13). Enquanto faz isso, não pode usar seu ataque de Mordida. Quando faz um ataque contra um ser agarrado, o lobo mau causa +1d em suas rolagens de dano."
+            },
+            {
+                nome: "MOVIMENTO - Lobo em Pele de Cordeiro",
+                descricao: "O lobo mau rouba a pele de uma de suas vítimas. Escolha um ser morto pelo lobo mau no último dia. O lobo mal assume a aparência, maneirismos, tom de voz, altura, cor de pele e qualquer outro detalhe do alvo, descobrindo também suas memórias recentes. O corpo do ser escolhido se torna irreconhecível. É possível reconhecer o disfarce através de um teste de Percepção (DT 18), ou Intuição (DT 15) se conhecer o alvo."
+            },
+            {
+                nome: "PADRÃO - O Caminho mais rápido para a Vó",
+                descricao: "O lobo mau descobre a localização exata de um ser que já tenha visto durante sua existência. Até o fim do dia, o deslocamento do lobo mau aumenta em 9 metros quando andar em direção ao ser escolhido."
+            },
+            {
+                nome: "UMA AÇÃO INJUSTA",
+                descricao: "Uma vez por rodada, o lobo mau pode atacar com garra ou mordida como uma ação injusta."
+            }
+        ],
+        habilidades: [
+            {
+                nome:"FOME ABUNDANTE",
+                descricao: "A fome que percorre o lobo mau o mantém ativo em meio a situações adversas. Duas vezes por cena, ele pode escolher elevar o resultado de um teste de resistência em um nível."
+            },
+            {
+                nome:"POR QUE ESSAS ORELHAS TÃO GRANDES?",
+                descricao: "A Percepção às Cegas do lobo mau percebe tudo dentro de alcance longo, diferente do normal."
+            },
+            {
+                nome:"POR QUE ESSES OLHOS TÃO GRANDES?",
+                descricao: "O lobo mau sempre tem sucesso em testes de Percepção, e não pode ficar desprevenido. Além disso, recebe +2 em Percepção (já somados na ficha)."
+            },
+            {
+                nome:"POR QUE ESSA BOCA TÃO GRANDE?",
+                descricao: "Quando o lobo mau reduz um ser à 0 PV com sua mordida, o devora, matando instantaneamente e recuperando 2d10+10 PV."
+            },
+            {
+                nome:"SÁDICO",
+                descricao: "A vontade de enganar e devorar pessoas queridas de suas vítimas faz com que o lobo mau sempre continue a lutar. Ele possui Cura Acelerada 15/balístico."
+            },
         ]
     },
     //Minotauro
@@ -1075,6 +1351,136 @@ const AMEACAS = [
                 bonus: 6,
                 dano: "2d8+5",
                 descricao: "O soldado de aluguel pode se mover em algum lugar dentro de seu deslocamento e realizar dois ataques em um ser esteja adjacente no lugar que chegou. Se acertar ambos os ataques, faz com que o alvo fique fraco até o final de seu próximo turno (Fortitude DT 10 evita)."
+            }
+        ]
+    },
+    //Titã da Destruição
+    {
+        id: "tita",
+        nome: "Titã da Destruição",
+        vd: 220,
+        categoria: "desafio",
+        elemento: "realidade",
+        tipo: "Anomalia",
+        tamanho: "Enorme",
+        descricao: "A maior versão que um Destruído pode alcançar, os Titãs são anomalias gigantescas com mais de quatro metros de altura, totalmente deformados pela Realidade, com uma massa corporal endurecida e musculosa, parecendo constantemente em dor, com veias saltadas em todo o seu corpo e com bocas totalmente desfiguradas, com diversas quilíferas e dentes que são capazes de permanentemente desfigurar um ser.",
+        presencaCaotica: {danoMental: "8d6", dt: 11, nexIgnorar: 65},
+        pv: 500,
+        defesa: 16,
+        deslocamento: "9m - 6q",
+        resistencias: "Balístico, Impacto, Perfurante 10 e Realidade 20",
+        vulnerabilidades: "Espaço",
+        testesResistencia: { fortitude: 10, reflexos: 6, vontade: 2 },
+        sentidos: { iniciativa: 3, percepcao: 2},
+        atributos: {forca: 5,
+            destreza: 2,
+            constituicao: 4,
+            poder: 4,
+            inteligencia: 0,
+            sabedoria: 0,
+            carisma: 0
+        },
+        acoes: [
+            {
+                nome: "PADRÃO - Mordida X3",
+                bonus: 16,
+                dano: "4d10+25",
+                descricao: "Dano de Perfuração"
+            },
+            {
+                nome: "PADRÃO - Garras X3",
+                bonus: 18,
+                dano: "4d8+10",
+                descricao: "Dano de Corte"
+            },
+            {
+                nome: "LIVRE - Estraçalhar",
+                dano: "4d12+10",
+                descricao: "Se o Titã acertar crítico em um ser com a Mordida, ele estraçalha o alvo, que sofre 4d12+12 de dano de perfuração, fica sangrando até o fim da cena (Reflexos DT 16 reduz o dano pela metade e evita condição). Caso o alvo esteja Machucado e falhar, ele adquiri uma cicatriz permanente, reduzindo em 1 seu Carisma."
+            },
+            {
+                nome: "MOVIMENTO - Espinhos Expostos",
+                dano: "3d6",
+                descricao: "O Titã faz com que espinhos fiquem ao redor de todo o seu corpo, fazendo com que qualquer ser que o ataque corpo a corpo sofra 3d6 de dano de Realidade até o final da sua próxima rodada."
+            },
+            {
+                nome: "MOVIMENTO - Expelir Espinhos",
+                dano: "4d6+10",
+                descricao: "Se Espinhos Expostos estiver ativo, o Titã pode fazer com que os mesmos voem na direção de todos os seres em alcance curto, sofrendo 4d6+10 de dano Perfurante e fica sangrando (Reflexos DT 16 reduz a metade do dano e evita condição)."
+            },
+            {
+                nome: "UMA AÇÃO INJUSTA",
+                descricao: "Uma vez por rodada, o Titã pode atacar com suas Garras ou sua Mordida como uma ação injusta."
+            }
+        ],
+        habilidades: [
+            {
+                nome:"SEDE DE SANGUE",
+                descricao: "Se realizar um ataque contra um alvo Machucado ou Sangrando, o Titã adiciona +4d6 de dano de Realidade."
+            }
+        ]
+    },
+    //Vermellion
+    {
+        id: "vermellion",
+        nome: "Vermellion",
+        vd: 40,
+        categoria: "comum",
+        elemento: "alma",
+        elementosComplementares: ["tempo", "poder"],
+        tipo: "Anomalia",
+        tamanho: "Média",
+        presencaCaotica: {dt: 8, danoMental: "4d6", nexIgnorar: 30},
+        descricao: "O desejo de satisfazer as necessidades carnais fazem parte da vida dos seres humanos desde os primórdios. As pessoas realizam os piores dos atos tudo por uma única noite de prazer e a Alma e o Tempo perceberam disso e decidiram montar anomalias capazes de se aproveitar destas pessoas, criando os Vermellions, ou Aparadores de Desejos.",
+        pv: 120,
+        defesa: 10,
+        deslocamento: "9m - 6q",
+        resistencias: "Físico 5, Alma e Tempo 10",
+        testesResistencia: { fortitude: -2, reflexos: 2, vontade: 6 },
+        sentidos: { iniciativa: 4, percepcao: 3, outros: "Percepção às Cegas, Visão no Escuro"},
+        pericias: [
+            {nome: "Atuação", bonus:7},
+            {nome: "Diplomacia", bonus:7},
+            {nome: "Enganação", bonus:7},
+            {nome: "Intimidação", bonus:7}
+        ],
+        atributos: {forca: 0,
+            destreza: 2,
+            constituicao: 0,
+            poder: 2,
+            inteligencia: 0,
+            sabedoria: 0,
+            carisma: 3
+        },
+        acoes: [
+            {
+                nome: "PADRÃO - Cuspir Vermes",
+                bonus: 8,
+                dano: "2d8+5",
+                descricao: "Dano de Tempo"
+            },
+            {
+                nome: "LIVRE - Comandar",
+                descricao: "Vermellion pode ordenar qualquer personagem que esteja em um transe com ela, que deve fazer um teste de Vontade oposto ao de Diplomacia de Vermellion, se falhar, tem seu turno controlado pela anomalia."
+            },
+            {
+                nome: "PADRÃO - Sugar Energia Potencial",
+                dano: "3d8",
+                descricao: "Vermellion busca se fortalecer retirando a energia potencial de seus alvos, usando em um alvo adjacente. Se o alvo estiver em um transe, ele fica Exausto e reduz sua expectativa de vida em 1d4+1 anos e Vermellion recupera 1d8 PV para cada ano perdido. Se o alvo não estiver em transe, sofre 3d8 de dano de Alma e fica Abalado (em ambos os casos, Fortitude DT 10 reduz os efeitos numéricos pela metade e anula condição)."
+            }
+        ],
+        habilidades: [
+            {
+                nome:"ESCONDER APARÊNCIAS",
+                descricao: "Vermellion tem a aparência de uma pessoa extremamente linda e chamativa para todos. Ela recebe vantagem em testes que envolvam o atributo de Carisma. Adicionalmente, uma vez por cena, pode automaticamente passar em um teste que envolva seu alvo e todas as pessoas que possam a achar atraente recebem -2 em testes de ataque e testes de resistência contra Vermellion."
+            },
+            {
+                nome:"TRANSE DO DESEJO",
+                descricao: "Quando uma pessoa tem contato prolongado com Vermellion, começa a ter desejos por ela, sejam carnais ou platônicos. A pessoa deve fazer um teste de Vontade (DT 15) ou entrara no transe, ficando obcecado com Vermellion. Enquanto o alvo estiver no transe, ele não pode realizar ações ofensivas contra Vermellion e também tentará a defender em quaisquer situações hostis da melhor forma que poder."
+            },
+            {
+                nome:"VERDADE ABSOLUTA",
+                descricao: "A principal arma de Vermellion é o isolamento emocional e a manipulação do desejo, fazendo a vítima esquecer sua vida anterior. No entanto, o que Vermellion não pode apagar são os laços verdadeiros que o alvo teve antes de conhecê-lo. Para achar a Verdade, alguém próximo à vítima precisa fazê-la se lembrar de um amor sincero – seja romântico, familiar ou fraternal. Fotografias antigas, cartas, memórias de infância ou mesmo uma música significativa podem quebrar a ilusão e revelar a verdadeira forma da anomalia. Em termos mecânicos, fazer isso é considerado um Teste Estendido que os personagens tem de chegar a até sete sucessos contra a DT 12. Os testes variam em testes de Diplomacia, para conversas sobre o passado, Atuação para musicas favoritas ou até mesmo Investigação mostrando as mudanças de comportamento do alvo. Uma vez que foi descoberto, Vermellion tentará de todas as formas matar o seu alvo para finalizar o que começou e o alvo sairá do transe."
             }
         ]
     },
