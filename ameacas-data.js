@@ -27,6 +27,29 @@
 //
 // "pericias": lista de {nome, bonus} — aparecem como pastilhas
 // clicáveis ("Atletismo +10") que rolam 1d10 + bonus.
+//
+// CAMPOS DA FICHA COMPLETA (todos opcionais — ausente, null ou "" = não aparece):
+//   descricao       → descrição CURTA, usada no card da listagem
+//   descricaoLonga  → descrição longa, só na ficha completa (aparência, origem,
+//                     comportamento, dicas ao mestre...). Quebras de linha são mantidas.
+//                     Se existir, substitui a descrição curta dentro da ficha.
+//   imagem          → caminho de um arquivo dentro do projeto, no mesmo padrão dos
+//                     ícones de elemento. Ex: "assets/ameacas/assassino.png"
+//   verdadeAbsoluta → texto da seção "Verdade Absoluta", logo abaixo da descrição
+//
+// NOVOS CAMPOS EM "acoes" (todos opcionais; ações antigas continuam funcionando):
+//   alcance     → "Curto" | "Médio" | "Longo" | "Extremo". null/"" = Corpo a Corpo
+//                 (só é exibido em ataques que já usam algum dos 4 campos novos)
+//   tipoDano    → texto livre, exibido como está. Ex: "Perfurante", "Realidade"
+//   critico     → margem/regra de crítico, só informativa. Ex: "9/1d"
+//   danoCritico → notação de dado rolada pelo botão "Jogar dano crítico". Ex: "8d6+50"
+//
+// Exemplo de ação no formato novo:
+//   { nome: "PADRÃO - Chifres", bonus: 19, dano: "4d6+25", alcance: null,
+//     tipoDano: "Perfurante", critico: "9/1d", danoCritico: "8d6+50", descricao: "..." }
+//
+// A cor da ficha vem SEMPRE do campo "elemento" (tabela de elementos.js),
+// nunca do tema escolhido pelo jogador.
 
 const CATEGORIA_LABELS = {
     lacaio: "Lacaio",

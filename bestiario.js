@@ -139,6 +139,26 @@ function getFiltered() {
 
 
 // =========================================
+// HELPERS — campos opcionais e cor da ameaça
+// =========================================
+
+// Texto "de verdade": string com conteúdo. null, undefined, "" e "   " contam como ausente.
+function temTexto(valor) {
+    return typeof valor === "string" && valor.trim() !== "";
+}
+
+function textoOuNull(valor) {
+    return temTexto(valor) ? valor.trim() : null;
+}
+
+// A cor da ficha vem SÓ do elemento da ameaça (tabela central em elementos.js).
+// Elemento ausente ou desconhecido cai na cor neutra de "nenhum".
+function getCorDaAmeaca(ameaca) {
+    return ELEMENT_COLORS[ameaca.elemento] || ELEMENT_COLORS.nenhum;
+}
+
+
+// =========================================
 // RENDER — LISTA DE CARDS
 // =========================================
 
@@ -210,11 +230,16 @@ function renderAmeacaSheet(ameaca) {
     const pvAtual = getPvAtual(ameaca);
     const pct = ameaca.pv > 0 ? Math.max(0, Math.min(100, (pvAtual / ameaca.pv) * 100)) : 0;
     const catColor = CATEGORIA_COLORS[ameaca.categoria] || "#888";
-    const elementoColor = getElementColor(ameaca.elemento);
+    const elementoColor = getCorDaAmeaca(ameaca);
     const iconSrc = elementoIconSrc(ameaca.elemento);
 
     const teste = ameaca.testesResistencia || {};
     const sentidos = ameaca.sentidos || {};
+
+    // Campos novos da ficha completa — todos opcionais
+    const descricaoLonga = textoOuNull(ameaca.descricaoLonga);
+    const imagem = textoOuNull(ameaca.imagem);
+    const verdadeAbsoluta = textoOuNull(ameaca.verdadeAbsoluta);
 
     // -------- tags do cabeçalho (elemento principal + complementares + tamanho) --------
 
@@ -356,15 +381,43 @@ function renderAmeacaSheet(ameaca) {
         const temAtaque = typeof acao.bonus === "number";
         const temDano = !!acao.dano;
 
+        // Campos novos — ameaças antigas não os têm, então tudo aqui é opcional.
+        const alcance = textoOuNull(acao.alcance);
+        const tipoDano = textoOuNull(acao.tipoDano);
+        const critico = textoOuNull(acao.critico);
+        const danoCritico = textoOuNull(acao.danoCritico);
+
+        // Alcance vazio = corpo a corpo, mas só para ataques que já usam o formato
+        // novo (têm ao menos um dos 4 campos declarados). Uma ação antiga sem nenhum
+        // deles não sabemos se é corpo a corpo (ex: pistola), então não afirmamos nada.
+        const usaFormatoNovo = ["alcance", "tipoDano", "critico", "danoCritico"]
+            .some(campo => Object.prototype.hasOwnProperty.call(acao, campo));
+        const alcanceExibido = alcance || ((temAtaque || temDano) && usaFormatoNovo ? "Corpo a Corpo" : null);
+
         const stats = [
             temAtaque ? `Ataque: ${acao.bonus >= 0 ? "+" : ""}${acao.bonus}` : null,
             temDano ? `Dano: ${escapeHtml(acao.dano)}` : null
         ].filter(Boolean).join(" · ");
 
-        const botoes = (temAtaque || temDano) ? `
+        const metaHtml = (alcanceExibido || tipoDano) ? `
+            <div class="attack-meta">
+                ${alcanceExibido ? `<span class="attack-meta-chip">${escapeHtml(alcanceExibido)}</span>` : ""}
+                ${tipoDano ? `<span class="attack-meta-chip attack-meta-tipo">${escapeHtml(tipoDano)}</span>` : ""}
+            </div>
+        ` : "";
+
+        const criticoHtml = (critico || danoCritico) ? `
+            <div class="attack-critico">
+                ${critico ? `<span><em>Crítico</em> ${escapeHtml(critico)}</span>` : ""}
+                ${danoCritico ? `<span><em>Dano crítico</em> ${escapeHtml(danoCritico)}</span>` : ""}
+            </div>
+        ` : "";
+
+        const botoes = (temAtaque || temDano || danoCritico) ? `
             <div class="attack-card-buttons">
                 ${temAtaque ? `<button type="button" class="secondary-button attack-roll-btn" data-index="${i}">Rolar ataque</button>` : ""}
-                ${temDano ? `<button type="button" class="secondary-button damage-roll-btn" data-index="${i}">Rolar dano</button>` : ""}
+                ${temDano ? `<button type="button" class="secondary-button damage-roll-btn" data-index="${i}">🎲 Jogar dano</button>` : ""}
+                ${danoCritico ? `<button type="button" class="secondary-button crit-roll-btn" data-index="${i}">🎲 Jogar dano crítico</button>` : ""}
             </div>
         ` : "";
 
@@ -374,6 +427,8 @@ function renderAmeacaSheet(ameaca) {
                     <h4>${escapeHtml(acao.nome)}</h4>
                     ${stats ? `<span class="attack-stats">${stats}</span>` : ""}
                 </div>
+                ${metaHtml}
+                ${criticoHtml}
                 ${acao.descricao ? `<p class="attack-card-desc">${escapeHtml(acao.descricao)}</p>` : ""}
                 ${botoes}
             </div>
@@ -412,8 +467,19 @@ function renderAmeacaSheet(ameaca) {
 
             <div class="ameaca-sheet-tags">${tagsHtml}</div>
 
-            <p class="ameaca-sheet-desc">${escapeHtml(ameaca.descricao || "")}</p>
+            ${imagem ? `<figure class="ameaca-sheet-figure"><img class="ameaca-sheet-img" alt=""></figure>` : ""}
+
+            ${descricaoLonga
+                ? `<p class="ameaca-sheet-desc ameaca-sheet-desc-long">${escapeHtml(descricaoLonga)}</p>`
+                : `<p class="ameaca-sheet-desc">${escapeHtml(ameaca.descricao || "")}</p>`}
         </div>
+
+        ${verdadeAbsoluta ? `
+            <div class="ameaca-sheet-section ameaca-verdade">
+                <p class="ameaca-sheet-section-title">Verdade Absoluta</p>
+                <p class="ameaca-verdade-text">${escapeHtml(verdadeAbsoluta)}</p>
+            </div>
+        ` : ""}
 
         ${presencaCaoticaHtml}
 
@@ -467,7 +533,27 @@ function renderAmeacaSheet(ameaca) {
 
     // -------- brilho da ficha na cor do elemento --------
 
-    document.getElementById("ameaca-modal").style.setProperty("--elemento-glow", elementoColor);
+    // A ficha inteira (bordas, botões, foco de campos) usa a cor do ELEMENTO da ameaça,
+    // nunca o tema escolhido pelo jogador: --site-accent é redefinido só dentro do modal.
+    const modalEl = document.getElementById("ameaca-modal");
+    modalEl.style.setProperty("--elemento-glow", elementoColor);
+    modalEl.style.setProperty("--site-accent", elementoColor);
+
+    // Os pop-ups de rolagem ficam fora do modal; recebem a mesma cor.
+    const toastContainer = document.getElementById("roll-toast-container");
+    if (toastContainer) toastContainer.style.setProperty("--site-accent", elementoColor);
+
+    // -------- imagem (src via DOM; se o arquivo falhar, a figura some por completo) --------
+
+    const imgEl = modalContent.querySelector(".ameaca-sheet-img");
+    if (imgEl) {
+        imgEl.addEventListener("error", () => {
+            const figure = imgEl.closest(".ameaca-sheet-figure");
+            if (figure) figure.remove();
+        });
+        imgEl.alt = ameaca.nome;
+        imgEl.src = imagem;
+    }
 
     // -------- eventos da ficha aberta --------
 
@@ -502,6 +588,14 @@ function renderAmeacaSheet(ameaca) {
             const acao = ameaca.acoes[Number(btn.dataset.index)];
             if (!acao) return;
             rollCustomDice(acao.dano, `${ameaca.nome} — ${acao.nome} (dano)`);
+        });
+    });
+
+    modalContent.querySelectorAll(".crit-roll-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const acao = ameaca.acoes[Number(btn.dataset.index)];
+            if (!acao || !temTexto(acao.danoCritico)) return;
+            rollCustomDice(acao.danoCritico, `${ameaca.nome} — ${acao.nome} (dano crítico)`);
         });
     });
 

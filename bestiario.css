@@ -611,6 +611,126 @@
 
 
 /* =========================================
+   FICHA COMPLETA — imagem, descrição longa, Verdade Absoluta
+========================================= */
+
+.ameaca-sheet-figure {
+    display: flex;
+    justify-content: center;
+
+    /* o cabeçalho reserva 50px à direita p/ o botão de fechar; a imagem ocupa a largura toda */
+    margin: 0 -50px 24px 0;
+    padding: 14px;
+
+    border: 1px solid #222;
+    border-bottom: 2px solid var(--elemento-glow, #292929);
+
+    background: color-mix(in srgb, var(--elemento-glow, #0d0d0d) 5%, #0b0b0b);
+}
+
+.ameaca-sheet-img {
+    display: block;
+
+    max-width: 100%;
+    max-height: 440px;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+}
+
+.ameaca-sheet-desc-long {
+    max-width: 760px;
+
+    white-space: pre-line;
+}
+
+.ameaca-verdade {
+    padding: 22px 24px;
+
+    border: 1px solid #222;
+    border-left: 3px solid var(--elemento-glow, #292929);
+
+    background: color-mix(in srgb, var(--elemento-glow, #0d0d0d) 6%, #0b0b0b);
+}
+
+.ameaca-verdade .ameaca-sheet-section-title {
+    margin-bottom: 12px;
+
+    color: var(--elemento-glow, #777);
+}
+
+.ameaca-verdade-text {
+    color: #bbb;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    white-space: pre-line;
+}
+
+
+/* =========================================
+   AÇÕES — alcance, tipo de dano, crítico
+========================================= */
+
+.attack-meta {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-bottom: 10px;
+}
+
+.attack-meta-chip {
+    padding: 4px 10px;
+
+    border: 1px solid #333;
+
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+    color: #aaa;
+}
+
+.attack-meta-tipo {
+    border-color: color-mix(in srgb, var(--site-accent) 45%, #333);
+    color: var(--site-accent);
+}
+
+.attack-critico {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 6px 22px;
+
+    margin-bottom: 10px;
+
+    font-size: 13px;
+    color: #ccc;
+}
+
+.attack-critico em {
+    margin-right: 6px;
+
+    font-style: normal;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+    color: #777;
+}
+
+.attack-card-top h4 {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
    RESPONSIVE
 ========================================= */
 
@@ -663,6 +783,18 @@
     }
 
     .attack-card-buttons button {
-        flex: 1;
+        flex: 1 1 100%;
+    }
+
+    .ameaca-sheet-figure {
+        padding: 8px;
+    }
+
+    .ameaca-sheet-img {
+        max-height: 320px;
+    }
+
+    .ameaca-verdade {
+        padding: 18px;
     }
 }

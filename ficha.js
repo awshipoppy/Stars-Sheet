@@ -40,9 +40,9 @@ const ATTRIBUTE_COLORS = {
 // Fórmulas de PV / PP / Sanidade por classe, em NEX 5% (base) e o quanto
 // cada recurso aumenta a cada novo nível de NEX (10%, 15%, 20%...).
 const CLASS_VITALITY = {
-    duelista: { pv: 20, pvInc: 5, pp: 3, ppInc: 3, san: 12, sanInc: 4 },
-    especialista: { pv: 16, pvInc: 4, pp: 4, ppInc: 4, san: 16, sanInc: 4 },
-    individualista: { pv: 12, pvInc: 3, pp: 5, ppInc: 5, san: 20, sanInc: 4 }
+    duelista: { pv: 20, pvInc: 5, pp: 3, ppInc: 3, san: 12, sanInc: 4, pe: 6, peInc: 3 },
+    especialista: { pv: 16, pvInc: 4, pp: 4, ppInc: 4, san: 16, sanInc: 4, pe: 8, peInc: 4 },
+    individualista: { pv: 12, pvInc: 3, pp: 5, ppInc: 5, san: 20, sanInc: 4, pe: 10, peInc: 5 }
 };
 
 // Pontos de Crédito máximos por Rank (Z é ilimitado)
@@ -129,6 +129,12 @@ function defaultState() {
         pv: { current: 0, max: 0 },
         pp: { current: 0, max: 0 },
         sanidade: { current: 0, max: 0 },
+        // Modo Reino das Cinzas: PP e Sanidade somem e entra uma única barra de PE.
+        // pp/sanidade continuam guardados, intocados, para quando o modo for desligado.
+        reinoCinzas: false,
+        pe: { current: 0, max: 0 },
+        // Bônus fixo de recurso POR NÍVEL de NEX (ex: habilidade que dá +2 PV por nível).
+        vitalityExtra: { pv: 0, pp: 0, sanidade: 0, pe: 0 },
         proficiencias: "",
         resistencias: "",
         skills: defaultSkills(),
@@ -191,6 +197,8 @@ function loadState() {
             pv: { ...base.pv, ...(saved.pv || {}) },
             pp: { ...base.pp, ...(saved.pp || {}) },
             sanidade: { ...base.sanidade, ...(saved.sanidade || {}) },
+            pe: { ...base.pe, ...(saved.pe || {}) },
+            vitalityExtra: { ...base.vitalityExtra, ...(saved.vitalityExtra || {}) },
             deslocamento: { ...base.deslocamento, ...(saved.deslocamento || {}) },
             skills: { ...base.skills, ...(saved.skills || {}) },
             extras: { ...base.extras, ...(saved.extras || {}) },
@@ -385,9 +393,15 @@ function renderAttributes() {
 // VITALIDADE (PV / PP / SANIDADE) — automática por Classe + NEX
 // =========================================
 
-function recalcVitality() {
+// Máximo calculado de um recurso (pv / pp / sanidade / pe), ou null se ainda não há
+// Classe escolhida (aí os valores ficam sob controle manual).
+// O atributo e o "extra por nível" entram uma vez por nível de NEX alcançado.
+// PE (Reino das Cinzas) tem fórmula própria por classe: base + Poder + Sabedoria, e a cada
+// novo NEX: incremento + Poder + Sabedoria. Tem o próprio "extra por nível" (os extras de
+// PP/Sanidade pertencem ao modo normal).
+function computeVitalityMax(key) {
     const formula = CLASS_VITALITY[state.classe];
-    if (!formula) return; // sem classe escolhida: valores ficam sob controle manual
+    if (!formula) return null;
 
     let levelIndex = NEX_OPTIONS.indexOf(Number(state.nex));
     if (levelIndex < 1) levelIndex = 1; // NEX 0% (ou valor inválido) usa a base de NEX 5%
@@ -395,14 +409,51 @@ function recalcVitality() {
     const totalLevels = increments + 1; // quantas vezes o atributo entra na conta (1 na base + 1 por novo nível)
 
     const attrs = state.attributes;
+    const extra = Number(state.vitalityExtra[key]) || 0;
 
-    state.pv.max = formula.pv + increments * formula.pvInc + attrs.constituicao * totalLevels;
-    state.pp.max = formula.pp + increments * formula.ppInc + attrs.poder * totalLevels;
-    state.sanidade.max = formula.san + increments * formula.sanInc + attrs.sabedoria * totalLevels;
+    switch (key) {
+        case "pv":
+            return formula.pv + increments * formula.pvInc + (attrs.constituicao + extra) * totalLevels;
+        case "pp":
+            return formula.pp + increments * formula.ppInc + (attrs.poder + extra) * totalLevels;
+        case "sanidade":
+            return formula.san + increments * formula.sanInc + (attrs.sabedoria + extra) * totalLevels;
+        case "pe":
+            return formula.pe + increments * formula.peInc
+                + (attrs.poder + attrs.sabedoria + extra) * totalLevels;
+        default:
+            return null;
+    }
+}
 
-    state.pv.current = state.pv.max;
-    state.pp.current = state.pp.max;
-    state.sanidade.current = state.sanidade.max;
+function recalcVitality() {
+    if (!CLASS_VITALITY[state.classe]) return; // sem classe escolhida: valores ficam sob controle manual
+
+    ["pv", "pp", "sanidade", "pe"].forEach(key => {
+        state[key].max = computeVitalityMax(key);
+        state[key].current = state[key].max;
+    });
+}
+
+// Mudou só o "extra por nível" de um recurso: ajusta apenas ele, sem encher os outros
+// nem zerar o que o jogador já gastou — o atual acompanha a diferença do máximo.
+function applyExtraChange(key) {
+    const novoMax = computeVitalityMax(key);
+    if (novoMax === null) return; // sem classe: o extra fica guardado e vale quando houver
+
+    const data = state[key];
+    const delta = novoMax - data.max;
+    data.max = novoMax;
+    data.current = Math.max(0, Math.min(novoMax, data.current + delta));
+}
+
+// Ao ligar o Reino das Cinzas pela primeira vez, o PE nasce já calculado.
+function initPeIfEmpty() {
+    if (state.pe.max !== 0 || state.pe.current !== 0) return;
+    const max = computeVitalityMax("pe");
+    if (max === null) return;
+    state.pe.max = max;
+    state.pe.current = max;
 }
 
 function recalcCapacity() {
@@ -424,15 +475,38 @@ function recalcEsquivaBloqueio() {
 // RENDER — RECURSOS (PV / PP / SANIDADE / DEFESA / LIMITE DE PP / DT)
 // =========================================
 
-const RESOURCE_DEFS = [
-    { key: "pv", label: "Pontos de Vida", fillClass: "pv-fill" },
-    { key: "pp", label: "Pontos de Poder", fillClass: "pp-fill" },
-    { key: "sanidade", label: "Sanidade", fillClass: "sanidade-fill" }
-];
+const RESOURCE_DEFS = {
+    pv: { key: "pv", label: "Pontos de Vida", fillClass: "pv-fill", extraLabel: "PV extra por nível" },
+    pp: { key: "pp", label: "Pontos de Poder", fillClass: "pp-fill", extraLabel: "PP extra por nível" },
+    sanidade: { key: "sanidade", label: "Sanidade", fillClass: "sanidade-fill", extraLabel: "Sanidade extra por nível" },
+    pe: { key: "pe", label: "Pontos de Espírito", fillClass: "pe-fill", extraLabel: "PE extra por nível" }
+};
+
+function getActiveResourceDefs() {
+    const keys = state.reinoCinzas ? ["pv", "pe"] : ["pv", "pp", "sanidade"];
+    return keys.map(k => RESOURCE_DEFS[k]);
+}
+
+// A barra de PE começa ciana e vai ficando cinza conforme esvazia.
+const PE_COLOR_FULL = { light: [61, 199, 201], dark: [31, 106, 107] };
+const PE_COLOR_EMPTY = { light: [154, 154, 154], dark: [74, 74, 74] };
+
+function mixRgb(from, to, t) {
+    return `rgb(${from.map((c, i) => Math.round(to[i] + (c - to[i]) * t)).join(",")})`;
+}
+
+function peFillBackground(pct) {
+    const t = Math.max(0, Math.min(1, pct / 100));
+    return `linear-gradient(90deg, ${mixRgb(PE_COLOR_FULL.dark, PE_COLOR_EMPTY.dark, t)}, ${mixRgb(PE_COLOR_FULL.light, PE_COLOR_EMPTY.light, t)})`;
+}
 
 function renderResourceBars() {
-    if (!resourceBars.dataset.built) {
-        resourceBars.innerHTML = RESOURCE_DEFS.map(def => `
+    const defs = getActiveResourceDefs();
+    const mode = state.reinoCinzas ? "cinzas" : "normal";
+
+    // reconstrói só quando o modo muda (ou após importar uma ficha)
+    if (resourceBars.dataset.built !== mode) {
+        resourceBars.innerHTML = defs.map(def => `
             <div class="resource-bar-card ${def.key}-card">
                 <div class="resource-bar-top">
                     <span class="resource-bar-label">${def.label}</span>
@@ -445,12 +519,16 @@ function renderResourceBars() {
                 <div class="resource-bar-track">
                     <div class="resource-bar-fill ${def.fillClass}" id="${def.key}-fill"></div>
                 </div>
+                <label class="resource-extra" for="${def.key}-extra">
+                    <span>${def.extraLabel}</span>
+                    <input type="number" step="1" id="${def.key}-extra" aria-label="${def.extraLabel}">
+                </label>
             </div>
         `).join("");
 
-        resourceBars.dataset.built = "true";
+        resourceBars.dataset.built = mode;
 
-        RESOURCE_DEFS.forEach(def => {
+        defs.forEach(def => {
             document.getElementById(`${def.key}-current`).addEventListener("input", (e) => {
                 state[def.key].current = Number(e.target.value) || 0;
                 saveState();
@@ -461,16 +539,32 @@ function renderResourceBars() {
                 saveState();
                 renderResourceBars();
             });
+            document.getElementById(`${def.key}-extra`).addEventListener("input", (e) => {
+                state.vitalityExtra[def.key] = Number(e.target.value) || 0;
+                applyExtraChange(def.key);
+                saveState();
+                renderResourceBars();
+            });
         });
     }
 
-    RESOURCE_DEFS.forEach(def => {
+    resourceBars.classList.toggle("is-cinzas", !!state.reinoCinzas);
+
+    defs.forEach(def => {
         const data = state[def.key];
         document.getElementById(`${def.key}-current`).value = data.current;
         document.getElementById(`${def.key}-max`).value = data.max;
 
+        // não sobrescreve o campo enquanto a pessoa digita (ex: o "-" de um valor negativo)
+        const extraInput = document.getElementById(`${def.key}-extra`);
+        if (document.activeElement !== extraInput) {
+            extraInput.value = Number(state.vitalityExtra[def.key]) || 0;
+        }
+
         const pct = data.max > 0 ? Math.max(0, Math.min(100, (data.current / data.max) * 100)) : 0;
-        document.getElementById(`${def.key}-fill`).style.width = pct + "%";
+        const fill = document.getElementById(`${def.key}-fill`);
+        fill.style.width = pct + "%";
+        if (def.key === "pe") fill.style.background = peFillBackground(pct);
 
         const card = document.getElementById(`${def.key}-current`).closest(".resource-bar-card");
         const isLow = data.max > 0 && pct <= 50;
@@ -479,6 +573,15 @@ function renderResourceBars() {
         card.classList.toggle("is-low", isLow && !isCritical);
         card.classList.toggle("is-critical", isCritical);
     });
+
+    // botão e aviso do Modo Reino das Cinzas
+    const modeBtn = document.getElementById("reino-cinzas-btn");
+    if (modeBtn) {
+        modeBtn.classList.toggle("is-active", !!state.reinoCinzas);
+        modeBtn.setAttribute("aria-pressed", String(!!state.reinoCinzas));
+    }
+    const modeNote = document.getElementById("reino-cinzas-note");
+    if (modeNote) modeNote.hidden = !state.reinoCinzas;
 }
 
 function computePpLimit() {
@@ -533,6 +636,8 @@ function renderDerived() {
     const spent = state.equipment.reduce((sum, item) => sum + (Number(item.cost) || 0), 0);
     const maxText = rankMax === undefined ? "—" : (rankMax === Infinity ? "Ilimitado" : rankMax);
     creditsValueEl.textContent = `${spent} / ${maxText}`;
+
+    updateEquipmentTotal(); // a carga atual depende da capacidade (aviso de excesso)
 }
 
 
@@ -870,6 +975,13 @@ function renderEquipment() {
 function updateEquipmentTotal() {
     const total = state.equipment.reduce((sum, item) => sum + (Number(item.slots) || 0), 0);
     document.getElementById("equipment-total-slots").textContent = total;
+
+    // Carga atual (espaços ocupados) bem visível ao lado da capacidade máxima
+    const cargaEl = document.getElementById("carga-atual");
+    if (cargaEl) {
+        cargaEl.textContent = total;
+        cargaEl.classList.toggle("is-over", total > (Number(state.capacidadeCarga) || 0));
+    }
 }
 
 
@@ -919,6 +1031,10 @@ function applySectionCollapse() {
         btn.classList.toggle("is-collapsed", collapsed);
         btn.setAttribute("aria-expanded", String(!collapsed));
     });
+
+    // A DT para Poderes pertence à seção Poderes: esconde e mostra junto com ela.
+    const dtStat = document.querySelector(".dtpoderes-stat");
+    if (dtStat) dtStat.classList.toggle("is-section-hidden", !!state.collapsedSections.poderes);
 }
 
 document.querySelectorAll("[data-section-toggle]").forEach(btn => {
@@ -1076,6 +1192,18 @@ attributesGrid.addEventListener("keydown", (e) => {
     e.preventDefault();
     const attr = card.dataset.attr;
     performRoll(ATTRIBUTE_LABELS[attr], state.attributes[attr] || 0);
+});
+
+
+// =========================================
+// EVENTOS — MODO REINO DAS CINZAS
+// =========================================
+
+document.getElementById("reino-cinzas-btn").addEventListener("click", () => {
+    state.reinoCinzas = !state.reinoCinzas;
+    if (state.reinoCinzas) initPeIfEmpty();
+    saveState();
+    renderResourceBars();
 });
 
 
@@ -1451,6 +1579,7 @@ if (affinitiesGrid) {
 capacidadeInput.addEventListener("input", () => {
     state.capacidadeCarga = Number(capacidadeInput.value) || 0;
     saveState();
+    updateEquipmentTotal();
 });
 
 addEquipmentBtn.addEventListener("click", () => {
@@ -1931,6 +2060,8 @@ importFileInput.addEventListener("change", () => {
                 pv: { ...base.pv, ...(parsed.pv || {}) },
                 pp: { ...base.pp, ...(parsed.pp || {}) },
                 sanidade: { ...base.sanidade, ...(parsed.sanidade || {}) },
+                pe: { ...base.pe, ...(parsed.pe || {}) },
+                vitalityExtra: { ...base.vitalityExtra, ...(parsed.vitalityExtra || {}) },
                 deslocamento: { ...base.deslocamento, ...(parsed.deslocamento || {}) },
                 skills: { ...base.skills, ...(parsed.skills || {}) },
                 extras: { ...base.extras, ...(parsed.extras || {}) },

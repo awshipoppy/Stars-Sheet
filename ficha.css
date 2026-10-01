@@ -640,6 +640,136 @@
 
 
 /* =========================================
+   EXTRA POR NÍVEL, MODO REINO DAS CINZAS (PE) E CARGA ATUAL
+========================================= */
+
+.resource-extra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-top: 14px;
+
+    font-size: 11px;
+
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+    color: #777;
+}
+
+.resource-extra input {
+    width: 56px;
+
+    background: #090909;
+
+    border: 1px solid #2a2a2a;
+
+    color: #ccc;
+
+    padding: 4px 6px;
+
+    text-align: center;
+
+    font-family: "Cinzel", serif;
+    font-size: 13px;
+}
+
+.resource-extra input:focus {
+    outline: none;
+    border-color: #555;
+}
+
+.resource-mode-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 14px;
+
+    margin-bottom: 16px;
+}
+
+.reino-cinzas-btn {
+    padding: 7px 14px;
+
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.reino-cinzas-btn.is-active {
+    border-color: #3dc7c9;
+    color: #3dc7c9;
+
+    background: rgba(61, 199, 201, 0.08);
+}
+
+.resource-mode-note {
+    font-size: 12px;
+
+    color: #7a8a8a;
+}
+
+.resource-bars.is-cinzas {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.resource-bar-fill.pe-fill {
+    background: linear-gradient(90deg, #1f6a6b, #3dc7c9); /* a cor real é calculada em JS conforme o PE esvazia */
+    transition: width 0.3s ease, background 0.3s ease;
+}
+
+.dtpoderes-stat.is-section-hidden {
+    display: none;
+}
+
+.capacity-row {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin: 14px 0 6px;
+}
+
+.capacity-row .capacity-input {
+    /* width: 0 + flex-grow: o campo ocupa só o espaço que sobra e não estica a coluna no celular */
+    flex: 1 1 0;
+
+    width: 0;
+    min-width: 0;
+
+    margin: 0;
+}
+
+.capacity-current {
+    min-width: 1.4em;
+
+    text-align: center;
+
+    font-family: "Cinzel", serif;
+    font-size: 40px;
+    line-height: 1;
+
+    color: #eee;
+}
+
+.capacity-current.is-over {
+    color: #e0503f;
+}
+
+.capacity-sep {
+    font-family: "Cinzel", serif;
+    font-size: 32px;
+
+    color: #555;
+}
+
+
+/* =========================================
    ESTATÍSTICAS DERIVADAS
 ========================================= */
 
@@ -2272,7 +2402,8 @@
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .resource-bars {
+    .resource-bars,
+    .resource-bars.is-cinzas {
         grid-template-columns: 1fr;
     }
 

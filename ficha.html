@@ -282,8 +282,13 @@
             <div data-section="recursos">
 
                 <p class="sheet-block-hint">
-                    PV, PP e Sanidade são calculados pela Classe e pelo NEX. Você pode ajustar os valores atuais/máximos a qualquer momento — eles recalculam quando a Classe, o NEX ou os atributos relacionados mudarem.
+                    PV, PP e Sanidade são calculados pela Classe e pelo NEX. Você pode ajustar os valores atuais/máximos a qualquer momento — eles recalculam quando a Classe, o NEX ou os atributos relacionados mudarem. Em "extra por nível", informe bônus fixos que o personagem ganha a cada nível de NEX (ex: +2 PV por nível).
                 </p>
+
+                <div class="resource-mode-row">
+                    <button type="button" class="ghost-button reino-cinzas-btn" id="reino-cinzas-btn" aria-pressed="false" title="Substitui PP e Sanidade por uma única barra de Ponto de Espírito (PE)">☾ Modo Reino das Cinzas</button>
+                    <span class="resource-mode-note" id="reino-cinzas-note" hidden>PP e Sanidade foram trocados por uma única barra de Ponto de Espírito (PE). Desligue o modo para voltar ao normal.</span>
+                </div>
 
                 <div class="resource-bars" id="resource-bars"></div>
 
@@ -546,8 +551,12 @@
 
                 <div class="derived-stat capacity-stat">
                     <span class="derived-label">Capacidade de Carga</span>
-                    <input type="number" id="capacidade-carga" class="capacity-input">
-                    <span class="derived-formula">7 + Força ×2 (ou +1 se negativa)</span>
+                    <div class="capacity-row">
+                        <span class="capacity-current" id="carga-atual" title="Carga atual (espaços ocupados)">0</span>
+                        <span class="capacity-sep">/</span>
+                        <input type="number" id="capacidade-carga" class="capacity-input" aria-label="Capacidade de carga máxima">
+                    </div>
+                    <span class="derived-formula">Carga atual / máxima · máx = 7 + Força ×2 (ou +1 se negativa)</span>
                 </div>
 
                 <div class="derived-stat credits-stat">

@@ -56,20 +56,22 @@ function calcularCustoEfeito(ef) {
         return v;
     }
     if (ef.categoria === "cura") {
-        let v = getValorTabela(TABELA_CURA, n) ?? 0;
-        if (ef.alvoRecurso === "pp") v = v; // custo de PP: sacrifício é narrativo/aprovação do mestre
-        return v;
+        // Custo é sempre os pontos que o jogador decide gastar (15 por
+        // padrão, mínimo 5) — não vem da tabela. A tabela só indica o
+        // valor médio de cura obtido gastando exatamente 15 pontos.
+        return Math.max(5, Number(ef.pontosGastos) || 15);
     }
     if (ef.categoria === "dano") {
-        let v = getValorTabela(TABELA_DANO, n) ?? 0;
-        if (ef.tipoDano && !TIPOS_DANO_SEM_CUSTO.includes(ef.tipoDano)) v += 1;
-        return v;
+        const gasto = Math.max(5, Number(ef.pontosGastos) || 15);
+        const extra = (ef.tipoDano === "outro") ? 1 : 0;
+        return gasto + extra;
     }
     if (ef.categoria === "condicao") {
+        // "Condições": só uma condição é escolhida da lista — sem opção
+        // de +50% por mais duas (essa regra é exclusiva de Recuperar
+        // Condição, ver abaixo).
         const row = TABELA_CONDICOES[ef.gravidade];
-        let v = getValorTabela(row, n) ?? 0;
-        if (ef.maisDuas) v += arredondarParaCima(v * 0.5);
-        return v;
+        return getValorTabela(row, n) ?? 0;
     }
     if (ef.categoria === "recuperarCondicao") {
         const row = TABELA_RECUPERAR_CONDICAO[ef.gravidade];
@@ -78,6 +80,21 @@ function calcularCustoEfeito(ef) {
         return v;
     }
     return 0;
+}
+
+// Valor médio de cura/dano resultante do tanto que o jogador decidiu
+// gastar (cada 2 pontos de diferença dos 15 base = 10% de variação).
+function calcularValorMedioEfeito(ef) {
+    const n = state.nivel;
+    const tabela = ef.categoria === "cura" ? TABELA_CURA : ef.categoria === "dano" ? TABELA_DANO : null;
+    if (!tabela) return null;
+
+    const base = getValorTabela(tabela, n);
+    if (base === null) return null;
+
+    const gasto = Math.max(5, Number(ef.pontosGastos) || 15);
+    const passos = (gasto - 15) / 2;
+    return Math.round(base * (1 + 0.10 * passos));
 }
 
 function calcularPontos() {
@@ -624,8 +641,41 @@ function renderEfeitos() {
             input.addEventListener(evt, (e) => {
                 const campo = input.dataset.campo;
                 ef[campo] = input.type === "checkbox" ? e.target.checked : e.target.value;
-                if (["categoria", "tipo", "gravidade"].includes(campo)) renderTudo();
-                else atualizarPontos();
+
+                if (["categoria", "tipo", "gravidade", "tipoDano"].includes(campo)) {
+                    renderTudo();
+                } else if (campo === "pontosGastos") {
+                    // atualiza só este card (sem perder o foco do campo)
+                    const pontosEl = card.querySelector(".cp-efeito-pontos");
+                    const notaEl = card.querySelector(".cp-valor-medio");
+                    if (pontosEl) {
+                        const pts = calcularCustoEfeito(ef);
+                        pontosEl.textContent = `${pts >= 0 ? "+" : ""}${pts} pts`;
+                    }
+                    if (notaEl) notaEl.textContent = calcularValorMedioEfeito(ef) ?? "indisponível neste nível";
+                    atualizarPontos();
+                } else {
+                    atualizarPontos();
+                }
+            });
+        });
+
+        card.querySelectorAll("[data-condicao]").forEach(check => {
+            check.addEventListener("change", (e) => {
+                if (!ef.condicoes) ef.condicoes = [];
+                const nomeCondicao = check.dataset.condicao;
+                const limite = ef.maisDuas ? 5 : 3;
+
+                if (e.target.checked) {
+                    if (ef.condicoes.length >= limite) {
+                        e.target.checked = false;
+                        return;
+                    }
+                    ef.condicoes.push(nomeCondicao);
+                } else {
+                    ef.condicoes = ef.condicoes.filter(c => c !== nomeCondicao);
+                }
+                renderTudo();
             });
         });
     });
@@ -655,44 +705,75 @@ function renderEfeitoCard(ef) {
                 </label>
             ` : ""}
         `;
-    } else if (ef.categoria === "cura") {
-        const v = getValorTabela(TABELA_CURA, state.nivel);
-        camposHtml = `<p class="cp-nota">Cura (valor médio): ${v === null ? "indisponível neste nível" : v}. Curar PP ou SAN exige sacrifício permanente e aprovação do mestre (ver guia).</p>`;
-    } else if (ef.categoria === "dano") {
+    } else if (ef.categoria === "cura" || ef.categoria === "dano") {
+        const valorMedio = calcularValorMedioEfeito(ef);
+        const gasto = Math.max(5, Number(ef.pontosGastos) || 15);
         camposHtml = `
-            <label class="cp-label">Tipo de dano
-                <select data-campo="tipoDano">
-                    <option value="">Selecione</option>
-                    <option value="balistico" ${ef.tipoDano === "balistico" ? "selected" : ""}>Balístico</option>
-                    <option value="corte" ${ef.tipoDano === "corte" ? "selected" : ""}>Corte</option>
-                    <option value="impacto" ${ef.tipoDano === "impacto" ? "selected" : ""}>Impacto</option>
-                    <option value="perfuracao" ${ef.tipoDano === "perfuracao" ? "selected" : ""}>Perfuração</option>
-                    <option value="outro" ${ef.tipoDano === "outro" ? "selected" : ""}>Outro (+1 pt)</option>
-                </select>
+            ${ef.categoria === "dano" ? `
+                <label class="cp-label">Tipo de dano
+                    <select data-campo="tipoDano">
+                        <option value="">Selecione</option>
+                        <option value="balistico" ${ef.tipoDano === "balistico" ? "selected" : ""}>Balístico</option>
+                        <option value="corte" ${ef.tipoDano === "corte" ? "selected" : ""}>Corte</option>
+                        <option value="impacto" ${ef.tipoDano === "impacto" ? "selected" : ""}>Impacto</option>
+                        <option value="perfuracao" ${ef.tipoDano === "perfuracao" ? "selected" : ""}>Perfuração</option>
+                        <option value="outro" ${ef.tipoDano === "outro" ? "selected" : ""}>Outro (+1 pt)</option>
+                    </select>
+                </label>
+            ` : `
+                <p class="cp-nota">Curar PP ou SAN exige sacrifício permanente e aprovação do mestre (ver guia).</p>
+            `}
+            <label class="cp-label" style="margin-top:10px;">Pontos gastos em ${ef.categoria === "cura" ? "Cura" : "Dano"} (padrão 15, mínimo 5 — cada 2 pontos = 10% de variação no valor médio)
+                <input type="number" data-campo="pontosGastos" min="5" step="2" value="${gasto}">
             </label>
+            <p class="cp-nota">${ef.categoria === "cura" ? "Cura" : "Dano"} médio resultante: <strong class="cp-valor-medio" style="color:#ccc;">${valorMedio === null ? "indisponível neste nível" : valorMedio}</strong></p>
         `;
-    } else if (ef.categoria === "condicao" || ef.categoria === "recuperarCondicao") {
-        const tabela = ef.categoria === "condicao" ? TABELA_CONDICOES : TABELA_RECUPERAR_CONDICAO;
+    } else if (ef.categoria === "condicao") {
         camposHtml = `
             <label class="cp-label">Categoria da condição
                 <select data-campo="gravidade">
                     <option value="">Selecione</option>
-                    ${Object.entries(tabela).map(([k, v]) => {
+                    ${Object.entries(TABELA_CONDICOES).map(([k, v]) => {
                         const val = getValorTabela(v, state.nivel);
                         return `<option value="${k}" ${ef.gravidade === k ? "selected" : ""} ${val === null ? "disabled" : ""}>${v.label} (${val === null ? "indisponível" : val})</option>`;
                     }).join("")}
                 </select>
             </label>
             ${ef.gravidade ? `
-                <label class="cp-label" style="margin-top:8px;">Condições (escolha 3; +50% do custo pra mais 2)
+                <label class="cp-label" style="margin-top:8px;">Condição (o guia só permite escolher uma aqui)
                     <select data-campo="condicaoNome">
                         <option value="">Selecione</option>
                         ${CONDICOES_LISTAS[ef.gravidade].map(c => `<option value="${c}" ${ef.condicaoNome === c ? "selected" : ""}>${c}</option>`).join("")}
                     </select>
                 </label>
-                <label style="display:flex; align-items:center; gap:8px; font-size:12px; color:#999; margin-top:8px;">
+            ` : ""}
+        `;
+    } else if (ef.categoria === "recuperarCondicao") {
+        const limite = ef.maisDuas ? 5 : 3;
+        const selecionadas = ef.condicoes || [];
+        camposHtml = `
+            <label class="cp-label">Categoria da condição a recuperar
+                <select data-campo="gravidade">
+                    <option value="">Selecione</option>
+                    ${Object.entries(TABELA_RECUPERAR_CONDICAO).map(([k, v]) => {
+                        const val = getValorTabela(v, state.nivel);
+                        return `<option value="${k}" ${ef.gravidade === k ? "selected" : ""} ${val === null ? "disabled" : ""}>${v.label} (${val === null ? "indisponível" : val})</option>`;
+                    }).join("")}
+                </select>
+            </label>
+            ${ef.gravidade ? `
+                <p class="cp-label" style="margin-top:8px;">Condições que este poder pode recuperar (${selecionadas.length}/${limite}) — recupera uma por vez</p>
+                <div class="cp-condicoes-checklist">
+                    ${CONDICOES_LISTAS[ef.gravidade].map(c => `
+                        <label class="cp-condicao-check">
+                            <input type="checkbox" data-condicao="${escapeHtml(c)}" ${selecionadas.includes(c) ? "checked" : ""} ${(!selecionadas.includes(c) && selecionadas.length >= limite) ? "disabled" : ""}>
+                            ${escapeHtml(c)}
+                        </label>
+                    `).join("")}
+                </div>
+                <label style="display:flex; align-items:center; gap:8px; font-size:12px; color:#999; margin-top:10px;">
                     <input type="checkbox" data-campo="maisDuas" ${ef.maisDuas ? "checked" : ""}>
-                    Escolher mais duas condições (+50% do custo)
+                    Escolher mais duas condições (5 no total, +50% do custo)
                 </label>
             ` : ""}
         `;
@@ -805,10 +886,19 @@ function renderResultado(r) {
             const row = tabela.find(r => r.key === ef.tipo);
             return row ? row.label : null;
         }
-        if (ef.categoria === "cura") return "Cura";
-        if (ef.categoria === "dano") return `Dano${ef.tipoDano ? ` (${ef.tipoDano})` : ""}`;
+        if (ef.categoria === "cura") {
+            const v = calcularValorMedioEfeito(ef);
+            return `Cura (${v === null ? "?" : v} em média)`;
+        }
+        if (ef.categoria === "dano") {
+            const v = calcularValorMedioEfeito(ef);
+            return `Dano${ef.tipoDano ? ` (${ef.tipoDano})` : ""} — ${v === null ? "?" : v} em média`;
+        }
         if (ef.categoria === "condicao") return ef.condicaoNome ? `Condição: ${ef.condicaoNome}` : "Condição";
-        if (ef.categoria === "recuperarCondicao") return ef.condicaoNome ? `Recupera: ${ef.condicaoNome}` : "Recuperação de Condição";
+        if (ef.categoria === "recuperarCondicao") {
+            const lista = (ef.condicoes || []).join(", ");
+            return lista ? `Recupera uma de: ${lista}` : "Recuperação de Condição";
+        }
         return null;
     }).filter(Boolean);
 
