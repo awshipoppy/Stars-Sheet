@@ -43,14 +43,14 @@ const TABELA_DURACAO = {
 // EXECUÇÃO (Passo 5) — custo fixo, não varia por nível
 // =========================================
 const TABELA_EXECUCAO = {
-    livre: { label: "Livre", custo: -12, nota: "Apenas um poder de ação livre pode ser realizado por rodada." },
-    reacao: { label: "Reação", custo: 2, nota: "Não pode escolher duração — obrigatoriamente instantâneo." },
-    reacaoLivre: { label: "Reação Livre", custo: -3, nota: "Funciona como Reação." },
-    movimento: { label: "Movimento", custo: -8 },
+    livre: { label: "Livre", custo: 12, nota: "Apenas um poder de ação livre pode ser realizado por rodada." },
+    reacao: { label: "Reação", custo: -2, nota: "Não pode escolher duração — obrigatoriamente instantâneo." },
+    reacaoLivre: { label: "Reação Livre", custo: 3, nota: "Funciona como Reação." },
+    movimento: { label: "Movimento", custo: 8 },
     padrao: { label: "Padrão", custo: 0 },
-    completa: { label: "Completa", custo: 5 },
-    duasRodadas: { label: "Duas Rodadas", custo: 10, nota: "Enquanto conjura, só pode usar reações e ações livres. Efeito ocorre ao final da 2ª rodada." },
-    tresRodadas: { label: "Três Rodadas", custo: 15, nota: "Enquanto conjura, só pode usar reações e ações livres. Efeito ocorre ao final da 3ª rodada." }
+    completa: { label: "Completa", custo: -5 },
+    duasRodadas: { label: "Duas Rodadas", custo: -10, nota: "Enquanto conjura, só pode usar reações e ações livres. Efeito ocorre ao final da 2ª rodada." },
+    tresRodadas: { label: "Três Rodadas", custo: -15, nota: "Enquanto conjura, só pode usar reações e ações livres. Efeito ocorre ao final da 3ª rodada." }
 };
 
 // =========================================
@@ -60,10 +60,10 @@ const RESISTENCIA_PERICIAS_LIVRES = ["fortitude", "reflexos", "vontade"];
 
 const TABELA_RESISTENCIA_TIPO = {
     anula: { label: "Anula", custo: 0, nota: "Ao passar, o efeito é completamente anulado. Se o poder for renovado, o efeito é anulado só naquela rodada; se exigir múltiplos testes, desaparece quando o alvo passar duas vezes seguidas." },
-    parcial: { label: "Parcial", custo: -3, nota: "Ao passar, o efeito é parcialmente anulado. O poder recebe pontos iguais a 1/3 dos pontos gastos em Efeitos, usados só para os efeitos de quando o alvo passa no teste." },
-    metade: { label: "Reduz à Metade", custo: -3, exigeApenasDano: true, nota: "Exclusivo de poderes com apenas efeitos de dano." },
-    semResistencia: { label: "Sem Resistência", custo: -15, nota: "Só para poderes com efeitos negativos. Não pode ser usado com condições Nocivas ou Fatais." },
-    testeAtaque: { label: "Teste de Ataque", custo: 5, custoComArma: 1, nota: "Ataque contra um único alvo. Não pode ser usado com alcance Ilimitado. Não é possível adicionar efeitos positivos ao alvo do ataque." }
+    parcial: { label: "Parcial", custo: 3, nota: "Ao passar, o efeito é parcialmente anulado. O poder recebe pontos iguais a 1/3 dos pontos gastos em Efeitos, usados só para os efeitos de quando o alvo passa no teste." },
+    metade: { label: "Reduz à Metade", custo: 3, exigeApenasDano: true, nota: "Exclusivo de poderes com apenas efeitos de dano." },
+    semResistencia: { label: "Sem Resistência", custo: 15, nota: "Só para poderes com efeitos negativos. Não pode ser usado com condições Nocivas ou Fatais." },
+    testeAtaque: { label: "Teste de Ataque", custo: -5, custoComArma: -1, nota: "Ataque contra um único alvo. Não pode ser usado com alcance Ilimitado. Não é possível adicionar efeitos positivos ao alvo do ataque." }
 };
 
 // =========================================

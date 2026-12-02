@@ -497,6 +497,15 @@
 }
 
 .ameaca-attributes-row .attribute-card {
+    flex-direction: column;
+    justify-content: center;
+
+    gap: 6px;
+
+    padding: 12px 4px;
+
+    text-align: center;
+
     min-width: 0;
 
     width: 100%;
@@ -517,10 +526,15 @@
 }
 
 .ameaca-attributes-row .attribute-label {
-    overflow: hidden;
-    text-overflow: ellipsis;
+    flex: none;
 
-    font-size: 10px;
+    width: 100%;
+
+    /* o nome inteiro (ex: CONSTITUIÇÃO) precisa caber: sem reticências, fonte menor */
+    overflow: visible;
+
+    font-size: 9px;
+    letter-spacing: 0.3px;
 }
 
 .ameaca-attributes-row .attribute-value {
@@ -701,19 +715,19 @@
     color: var(--site-accent);
 }
 
-.attack-critico {
+.attack-stats-row {
     display: flex;
     flex-wrap: wrap;
 
-    gap: 6px 22px;
+    gap: 6px 26px;
 
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 
-    font-size: 13px;
-    color: #ccc;
+    font-size: 15px;
+    color: #eee;
 }
 
-.attack-critico em {
+.attack-stats-row em {
     margin-right: 6px;
 
     font-style: normal;

@@ -394,10 +394,14 @@ function renderAmeacaSheet(ameaca) {
             .some(campo => Object.prototype.hasOwnProperty.call(acao, campo));
         const alcanceExibido = alcance || ((temAtaque || temDano) && usaFormatoNovo ? "Corpo a Corpo" : null);
 
-        const stats = [
-            temAtaque ? `Ataque: ${acao.bonus >= 0 ? "+" : ""}${acao.bonus}` : null,
-            temDano ? `Dano: ${escapeHtml(acao.dano)}` : null
-        ].filter(Boolean).join(" · ");
+        // Ataque, Dano, Crítico e Dano crítico ficam juntos, na mesma linha rotulada,
+        // abaixo do título (nada de texto solto no canto do card).
+        const statItems = [
+            temAtaque ? ["Ataque", `${acao.bonus >= 0 ? "+" : ""}${acao.bonus}`] : null,
+            temDano ? ["Dano", acao.dano] : null,
+            critico ? ["Crítico", critico] : null,
+            danoCritico ? ["Dano crítico", danoCritico] : null
+        ].filter(Boolean);
 
         const metaHtml = (alcanceExibido || tipoDano) ? `
             <div class="attack-meta">
@@ -406,10 +410,9 @@ function renderAmeacaSheet(ameaca) {
             </div>
         ` : "";
 
-        const criticoHtml = (critico || danoCritico) ? `
-            <div class="attack-critico">
-                ${critico ? `<span><em>Crítico</em> ${escapeHtml(critico)}</span>` : ""}
-                ${danoCritico ? `<span><em>Dano crítico</em> ${escapeHtml(danoCritico)}</span>` : ""}
+        const statsHtml = statItems.length ? `
+            <div class="attack-stats-row">
+                ${statItems.map(([rotulo, valor]) => `<span><em>${rotulo}</em> ${escapeHtml(String(valor))}</span>`).join("")}
             </div>
         ` : "";
 
@@ -425,10 +428,9 @@ function renderAmeacaSheet(ameaca) {
             <div class="attack-card">
                 <div class="attack-card-top">
                     <h4>${escapeHtml(acao.nome)}</h4>
-                    ${stats ? `<span class="attack-stats">${stats}</span>` : ""}
                 </div>
                 ${metaHtml}
-                ${criticoHtml}
+                ${statsHtml}
                 ${acao.descricao ? `<p class="attack-card-desc">${escapeHtml(acao.descricao)}</p>` : ""}
                 ${botoes}
             </div>

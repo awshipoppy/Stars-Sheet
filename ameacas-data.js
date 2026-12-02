@@ -78,6 +78,129 @@ function getVdTier(vd) {
 }
 
 const AMEACAS = [
+    //Anárquico
+    {
+        id: "anarquico",
+        nome: "Anárquico",
+        vd: 100,
+        categoria: "comum",
+        elemento: "poder",
+        presencaCaotica: {dt: 10, 
+            danoMental: "4d6", 
+            nexIgnorar: 40},
+        tipo: "Anomalia", tamanho: "Médio",
+        descricao: "Quando uma pessoa morre em situações extremamente inoportunas e azaradas em um ambiente com a Aurora danificada, o seu corpo é rapidamente consumido pelo Poder, tendo todo o oxigênio e líquido dentro de seu cadáver substituído pela surrealidade da entidade.",
+        descricaoLonga: "A sua pele toma um aspecto semitransparente e as veias e órgãos internos tomam um aspecto colorido, brilhoso e destacado ao redor de todo o corpo, os olhos se tornam arregalas e emite uma luz plasmática que varia em um espectro de cores extenso. A sua boca se distorce em um formato rasgado como um sorriso, e sua saliva toma um aspecto acido-o e brilhante, como se a anomalia vazasse plasma de energia de dentro de si."+
+        "Anárquicos são rápidos e imprevisíveis, com movimentos erráticos que os tornam muito difíceis de serem atingidos. Seu corpo todo treme enquanto emite gritos e grunhidos distorcidos, como se algum filtro sintético estivesse deformando seus sons.",
+        imagem: "assets/ameacas/anarquico.png",
+        verdadeAbsoluta: "O Anárquico pode vir a se tornar um grande problema para civis e agentes despreparados, já que sua aleatoriedade e movimentos rápidos sempre permitem que ganhe vantagem no meio do campo, mas existe algo que o assusta, que o deixa verdadeiro surpreso ao ponto de acalmar a sua energia latente, o motivo de sua morte."+
+        "Quando a Verdade Absoluta do anárquico for descoberta, ele perde sua RD e Comportamento Errático.",
+        pv: 20, defesa: 9,
+        deslocamento: "12m - 8q, 9m - 6q Voo",
+        resistencias: "Dano 10",
+        vulnerabilidades: "Poder",
+        testesResistencia: { fortitude: 3, reflexos: 6, 
+            vontade: -3 },
+        sentidos: { iniciativa: 3, percepcao: 0},
+        atributos: {forca: 3,
+            destreza: 3,
+            constituicao: 0,
+            poder: 3,
+            inteligencia: 0,
+            sabedoria: 0,
+            carisma: 0
+        },
+        acoes: [
+            {
+                nome: "PADRÃO - Pancada X2",
+                bonus: 7, dano: "2d12", danoCritico: "4d12",
+                tipoDano: "Poder", critico: "10", alcance: null,
+            }
+        ],
+        habilidades: [
+            {
+                nome:"COMPORTAMENTO ERRÁTICO",
+                descricao: "No começo do seu torno, o anárquico é tomado pelo fluxo de Poder em seu corpo e age de modo aleatório. Role 1d6 para determinar o que ele faz. Se não puder realizar a ação, fica parado se contorcendo, mas recebe RD 10 até o início do seu próximo turno."+
+                "	1 e 2 – O anárquico pula sobre o personagem mais próximo, fazendo a ação investida (ou a ação atacar, se estiver muito próximo do personagem). Se não conseguir atacar alguém, corre na direção."+
+                "	3 e 4 – O anárquico projeta uma luz prismática de dentro de si na direção de um ser em alcance médio. O alvo sofre 3d8 pontos de dano de Poder e fica atordoado por uma rodada (Fortitude DT 10 reduz o dano à metade e evita a condição)."+
+                "	5 – Uma explosão de Poder emana do anárquico. Cada ser em alcance curto sofre 3d6 pontos de dano de Poder (Reflexos DT 10 reduz à metade). Seres adjacentes ao anárquico sofrem +1d6 pontos de dano."+
+                "	6 – Uma risada descontrolada toma o anárquico enquanto ele faz a ação atacar contra o personagem mais próximo. Até o final de seu próximo turno, o anárquico fica desprevenido, mas seus ataques ficam completamente imprevisíveis e o defensor não pode se esquivar deles."
+            }
+        ]
+    },
+    //Anárquico Descontrolado
+    {
+        id: "anarquicodescontrolado",
+        nome: "Anárquico Descontrolado",
+        vd: 140,
+        categoria: "desafio",
+        elemento: "poder",
+        presencaCaotica: {dt: 12, 
+            danoMental: "4d10", 
+            nexIgnorar: 50},
+        tipo: "Anomalia", tamanho: "Médio",
+        descricao: "Quando o corpo de alguém com alto nível de Exposição é tomado pelo Poder para se tornar um anárquico após um desastre extremamente inoportuno, a intensidade das possibilidades se potencializa em uma forma ainda mais absurda por conta da Exposição que já estava presente. Algo improvável vai se tornando impossível, um nascimento estranho: um anárquico descontrolado.",
+        descricaoLonga: "Tomando uma forma translúcida completamente alucinada, essa anomalia se manifesta de maneira hiperativa e caótica, com seu corpo todo vibrando e flutuando em momentos de euforia. Todo seu corpo parece totalmente coberto por uma energia que transborda de seus ossos e muda de cor constantemente, remetendo todos os elementos do Inexistente. "+
+        "Encontros com um anárquico descontrolado já causaram inúmeras causalidades graças à sua natureza imprevisível, especialmente considerando a sua capacidade de estourar seu próprio corpo em uma explosão de Poder quando não encontra mais nenhuma outra possibilidade para causar o caos.",
+        imagem: "assets/ameacas/anarquicodesc.png",
+        verdadeAbsoluta: "A aparição de um anárquico descontrolado remete o azar vindo a uma pessoa que já estava em situações horríveis, porém é possível tentar revelar antigas verdades sobre a pessoa escondida até mesmo do Inexistente. Ao ter sua Verdade Absoluta descoberta, o anárquico perde sua resistência a dano e o dano de autodestruição vira 5d12 ao invés de 10d12.",
+        pv: 250, defesa: 15,
+        deslocamento: "12m - 8q",
+        resistencias: "Dano 20",
+        vulnerabilidades: "Poder",
+        testesResistencia: { fortitude: 7, reflexos: 7, 
+            vontade: 2 },
+        sentidos: { iniciativa: 8, percepcao: 4},
+        atributos: {forca: 2,
+            destreza: 4,
+            constituicao: 2,
+            poder: 4,
+            inteligencia: 0,
+            sabedoria: 0,
+            carisma: 0
+        },
+        acoes: [
+            {
+                nome: "PADRÃO - Disparo de Luz X2",
+                bonus: 15, dano: "4d6", danoCritico: "6d6",
+                tipoDano: "Poder", critico: "2d", alcance: "Curto"
+            },
+            {
+                nome: "PADRÃO - Pancada Energética",
+                bonus: 15, dano: "4d12", danoCritico: "8d12",
+                tipoDano: "Poder", critico: "4d", alcance: null
+            },
+            {
+                nome: "LIVRE - Aceleração",
+                dano: "4d12",
+                descricao: "Sempre que um personagem sofre dano da pancada energética, entra em estado de aceleração e pode sofrer dano colateral. Em seu próximo turno, se realizar uma ação de movimento e uma ação padrão, ou uma ação completa, o personagem acelerado sofre 4d12 pontos de dano de Poder."
+            },
+            {
+                nome: "MOVIMENTO - Autodestruição",
+                dano: "10d12",
+                tipoDano: "Poder", alcance: "Médio",
+                descricao: "O anárquico concentra energia no seu corpo e se auto destrói, causando 10d12 pontos de dano de Poder em todos os personagens em alcance Médio (Reflexos DT 14 reduz à metade). Personagens adjacentes ao anárquico descontrolado sofrem duas desvantagens neste teste de resistência. O anárquico descontrolado morre após usar essa habilidade."
+            },
+            {
+                nome: "UMA AÇÃO INJUSTA",
+                descricao: "Uma vez por rodada, o anárquico descontrolado pode atacar com disparo de luz ou pancada energética como uma ação injusta."
+            },
+        ],
+        habilidades: [
+            {
+                nome:"CURA INSANA",
+                descricao: "O Poder estar sempre regenerando o anárquico descontrolado. No inicio de seu turno, ele recupera 1d12 PV. Se tiver sofrido dano de Poder na rodada, esta habilidade desativa até o início da próxima rodada."
+            },
+            {
+                nome:"DEFININDO RESULTADOS",
+                descricao: "Toda vez que faz um teste de resistência, o anárquico descontrolado joga 1d10. Caso o resultado seja 1 ou 2, ele não sofre efeitos negativos do teste. Caso o resultado seja 9 ou 10, qualquer dano ou efeitos são duplicados."
+            },
+            {
+                nome:"FORÇA INFINITA",
+                descricao: "Os danos que o anárquico descontrolado causa parecem ser infinitos. Toda vez que um dado de dano dá o valor máximo, ele causa +1d do mesmo tipo de dado (por exemplo, se em pancada energética, um dos 4d12 cair um resultado 12, joga +1d12)."
+            }
+        ]
+    },
     //Arrependido
     {
         id: "arrependido",
@@ -386,6 +509,90 @@ const AMEACAS = [
             }
         ]
     },
+    //Carniçal Preto da Morte
+    {
+        id: "carnical",
+        nome: "Carniçal Preto da Morte",
+        vd: 200,
+        categoria: "calamidade",
+        elemento: "mente",
+        elementosComplementares: ["tempo", "espaco"],
+        presencaCaotica: {dt: 12, 
+            danoMental: "7d6", 
+            nexIgnorar: 65},
+        tipo: "anomalia", tamanho: "Média",
+        descricao: "E se alguém tentasse controlar a própria morte? Foi assim que esta anomalia existiu, uma tentativa fracassada de dar consciência a própria morte dentro do nosso Universo, o Carniçal Preto é uma anomalia totalmente formada por cinzas e lodo, entrelaçado a partir de um crânio humano apodrecido e se mantendo vivo a partir da conexão forte com a Mente.",
+        descricaoLonga: "Os sigilos de Mente no símbolo usado para invocá-lo são o suficiente para que o lodo tente replicar a estrutura humana, originando uma forma resistente, magra e definida que se assemelha muito à anatomia muscular humana exposta."+
+        "É impossível determinar ao certo o nível de consciência do Carniçal, parece que todas as suas manifestações herdam os piores comportamentos daquele que originava seu corpo humano, sempre mantendo uma postura elegante e comportamento inteligentes. Ele parece caminhar com um ar de superioridade e arrogância, pensando que todos em seu caminho não fizessem jus à sua presença."+
+        "Relatos de encontros com um Carniçal apontam que a anomalia age com estratégia, mas o maior determinante é o símbolo hipnótico cravado em sua cabeça, que parece clamar e distorcer a percepção daqueles que o observam, desviando seus ataques a aliados que nunca teriam coragem de ferir. Porém, o tempo também parece ser um grande fator para o Carniçal, como se a casca que origina a sua forma não pudesse conter a sua manifestação com facilidade, com a anomalia demonstrando se tornar mais irracional com o passar do tempo.",
+        imagem: "assets/ameacas/carnical.png",
+        pv: 500, defesa: 17,
+        deslocamento: "9m - 6q",
+        resistencias: "Corte, Impacto e Perfuração 10, Mente e Espaço 20",
+        vulnerabilidades: "Tempo",
+        imunidade: "Balístico",
+        testesResistencia: { fortitude: 5, reflexos: 1, 
+            vontade: 10 },
+        sentidos: { iniciativa: 9, percepcao: 6},
+        pericias: [
+            {nome: "Atletismo", bonus:15}
+        ],
+        atributos: {forca: 4,
+            destreza: 4,
+            constituicao: 3,
+            poder: 5,
+            inteligencia: 2,
+            sabedoria: 3,
+            carisma: 2
+        },
+        acoes: [
+            {
+                nome: "PADRÃO - Garras da Morte X3",
+                bonus: 15, dano: "4d10+10", danoCritico: "6d10+10",
+                tipoDano: "Tempo", critico: "10/2d", alcance:null
+            },
+            {
+                nome: "LIVRE - Pancada Poderosa",
+                dano: "3d6", danoCritico: "6d6",
+                tipoDano: "Impacto",
+                descricao: "Quando acerta um golpe com Garras da Morte, o Carniçal pode empurrar seu alvo 6m em qualquer direção. Se colidir com um objeto resistente, sofre 3d6 de dano de impacto. Se o outro objeto for um ser, ambos sofrem dano. Se o ataque acertado for um crítico, o dano é duplicado."
+            },
+            {
+                nome: "MOVIMENTO - Comando",
+                alcance: "Curto",
+                descricao: "O Carniçal dá um comando para um ser em alcance curto, que deve obedecer da forma mais eficiente possível (Vontade DT 11 evita). Em termos de regra, isso gera um dos efeitos de Perturbação."
+            },
+            {
+                nome: "PADRÃO - Hipnose",
+                alcance: "Curto",
+                descricao: "O Carniçal domina a mente de um ser em alcance Curto (Vontade DT 11 evita). A vítima fica sob controle telepático total do Carniçal, e fará tudo que ele mandar, exceto tirar a sua própria vida - em termos de jogo, fica sob controle total do Mestre. No final de cada turno sendo hipnotizado, deve repetir o teste de Vontade, com um bônus de +1 em cada teste já realizado. Se passar, sai do comando do Carniçal. O Carniçal pode ter até três seres hipnotizados por vez. Caso o Carniçal use essa habilidade em um alvo enlouquecendo, o ser falha automaticamente e fica permanente sob domínio do Carniçal (até que o Carniçal seja destruído). Um ser nesta condição pode até mesmo tirar a própria vida, se assim for comandado."
+            },
+            {
+                nome: "COMPLETA - Reanimar Corpos",
+                bonus: 5, dano: "2d6+5", danoCritico: "3d6+5",
+                tipoDano: "Tempo", critico: "10", alcance: "Médio",
+                descricao: "Uma vez por cena, o Carniçal usa o Tempo, Mente e Espaço para fazer com que todos os seres mortos em alcance médio voltem à vida para lhe ajudar. Os reanimados voltam em uma forma horrenda e perturbadora e vão continuar tentando matar os outros seres até o Carniçal ser destruído. Eles têm 50 PV, atacam com +5 e causam 2d6+3 de dano de Tempo."
+            },
+        ],
+        habilidades: [
+            {
+                nome:"CONTROLE PROTETIVO",
+                descricao: "A Mente possui certo interesse nas ações do Carniçal, tentando lhe proteger sempre que possível. Uma vez por rodada, quando realiza um teste de resistência, o Carniçal pode realizar um teste de Poder (DT 10 + 1 para cada teste feito anteriormente), se passar, anula quaisquer efeitos negativos por falhar no teste de resistência."
+            },
+            {
+                nome:"CORPO FECHADO",
+                descricao: "Um ser que use sua ação para mirar na cabeça do Carniçal ignora sua imunidade a dano Balístico."
+            },
+            {
+                nome:"FÍSICO PARANORMAL",
+                descricao: "O Carniçal possui um porte físico poderoso, lhe permitindo saltar o dobro do deslocamento normal."
+            },
+            {
+                nome:"INSTINTO MORTAL",
+                descricao: "O Carniçal age de maneira precisa e quase calculista, mas isso muda quando está machucado. Nessa condição, ele usa Hipnose como ação livre no começo de cada um de seus turnos e pode fazer um ataque adicional de Garras da Morte se atacar o mesmo alvo com suas duas garras."
+            },
+        ]
+    },
     //Chefe de Polícia
     {
         id: "chefedepolicia",
@@ -655,6 +862,90 @@ const AMEACAS = [
             }
         ]
     },
+    //Enpap
+    {
+        id: "enpap",
+        nome: "Enpap-X",
+        vd: 180,
+        categoria: "desafio",
+        elemento: "mente",
+        elementosComplementares: ["realidade"],
+        presencaCaotica: {dt: 14, 
+            danoMental: "6d6", 
+            nexIgnorar: 60},
+        tipo: "Anomalia", tamanho: "Grande",
+        descricao: "Originada de uma lenda perdida da antiga Suméria, a aberração pensante “Enpap-X” surgiu da dor e tortura de um homem posto através de diversos jogos brutais que são marcados em sua pele, cometidos pelo seu soberano.",
+        descricaoLonga: "Um Enpap-X surge através do sofrimento e crueldade constante de uma pessoa que viveu sua vida presa, torturada e sendo forçada a participar de jogos paranormais por conta daqueles que a prenderam e mesmo depois de tudo isso, nunca foi realmente libertada, não tendo nem mesmo a sua liberdade na morte."+
+        "A crueldade, ódio e dor ficaram marcados permanentemente não apenas em sua pele, através dos textos, mas no seu ser, que preenchem o vazio da sua mente com uma vontade pura de destruir os outros, acorrentando sua própria existência com o motivo que o atormentou a todo esse tempo." +
+        "Antes de se tornar uma forma grandiosa, com quatro braços voltados em correntes com espinhos, o Enpap-x é apenas um Existido esperando a sua morte, apenas assim será transformado.",
+        imagem: "assets/ameacas/enpap.png",
+        pv: 420, defesa: 16,
+        deslocamento: "9m - 6q",
+        resistencias: "Balístico, Impacto, Perfurante 10, Mente e Realidade 20",
+        vulnerabilidades: "Tempo",
+        testesResistencia: { fortitude: 9, reflexos: 5, 
+            vontade: 5 },
+        sentidos: { iniciativa: 2, percepcao: 6, outros: "Percepção às Cegas"},
+        pericias: [
+            {nome: "Atletismo", bonus:11},
+            {nome: "Ocultismo", bonus:5},
+        ],
+        atributos: {forca: 5,
+            destreza: 2,
+            constituicao: 4,
+            poder: 1,
+            inteligencia: -1,
+            sabedoria: 2,
+            carisma: 0
+        },
+        acoes: [
+            {
+                nome: "PADRÃO - Soco X4",
+                bonus: 12, dano: "2d10+10", danoCritico: "4d10+10",
+                tipoDano: "Impacto", critico: "10/+2d", alcance: null,
+            },
+            {
+                nome: "PADRÃO - Correntes X3",
+                bonus: 12, dano: "2d6+10", danoCritico: "4d6+10",
+                tipoDano: "Impacto", critico: "10/+2d", alcance: "Curto",
+            },
+            {
+                nome: "LIVRE - Acorrentar",
+                bonus: 14, dano: "4d6",
+                tipoDano: "Impacto",
+                descricao: "Quando acerta um ataque com suas correntes, " +
+                "pode tentar agarrar o alvo à distância (1d10+14)."+
+                " No começo de seu turno, se está agarrando um alvo dessa forma,"+
+                " o ser agarrado sofre 4d6 pontos de dano de Impacto."+
+                " O Enpap pode manter até dois seres agarrados desta forma."
+            },
+            {
+                nome: "LIVRE - Pensamentos Brutais",
+                descricao: "Quando realiza um acerto crítico, o Enpap pode escolher empurrar o alvo em até 3m ou derrubá-lo."
+            },
+            {
+                nome: "LIVRE - Crescer",
+                dano: "1d6",
+                descricao: "Todos os pensamentos circulando o Enpap envoltam em assimilar seu ódio a sua força,"+
+                " por isso, sempre que acerta um soco, ele recebe um bÔnus cumulativo de +1d6 em suas próximas rolagens de dano e +1 em testes de ataque até o fim de seu turno."+
+                " Ou seja, se acertar o primeiro soco, recebe +1 e +1d6, se acertar o segundo, recebe +2 e +2d6 e assim por diante."
+            },
+            {
+                nome: "PADRÃO - Marcas do Terror",
+                dano: "8d6",
+                tipoDano: "Mental", alcance: "Curto",
+                descricao: "O Enpap faz com que todos os textos ao redor de seu corpo brilhem, fazendo com que todos em alcance Curto presenciem os horrores que ele sofreu."+
+                " Todos os alvos sofrem 8d6 pontos de dano de Mental e ficam Esmorecidos por 1 rodada (Vontade DT 14 reduz o dano à metade e evita condição)."+
+                " Seres que passarem no teste ficam imunes a está habilidade até o fim da cena."
+            }
+        ],
+        habilidades: [
+            {
+                nome:"TORTURA INFINITA",
+                descricao: "O Enpap começa a batalha como um Existido comum, somente quando o Existido é morto de forma sanguinária e brutal que então, a Realidade assume forma e então reanima a Mente, o transformando no Enpap, que começa a usar está ficha, ativando sua Presença Caótica e recuperando todos seus PV."
+            }
+        ]
+    },
     //Entulhobo
     {
         id: "entulhobo",
@@ -848,6 +1139,119 @@ const AMEACAS = [
             }
         ]
     },
+    //Esqueleto de Lodo
+    {
+        id: "esqueletodelodo",
+        nome: "Esqueleto de Lodo",
+        vd: 20,
+        categoria: "comum",
+        elemento: "transformacao",
+        presencaCaotica: {dt: 6, 
+            danoMental: "2d6", 
+            nexIgnorar: 15},
+        tipo: "Anomalia", tamanho: "Médio",
+        descricao: "Um cadáver que foi totalmente consumido pela Transformação, fazendo seu corpo entrar em uma espécie de decomposição paranormal avançada, apenas sobrando os ossos que são grudados com um lodo estranho, vivo e gosmento, que persegue a criatura a onde quer que ela passa.",
+        descricaoLonga: "Um som constante pode ser ouvido de seu crânio, que parece repetir em ciclos conforme a anomalia avança em seus alvos. Os Esqueletos parecem ter uma regeneração absurda a danos, sendo considerados perigosos de serem lidados por agentes da Ordem."+
+        "Um dos motivos de cemitérios serem considerados tão assustadores e perigosos são por conta dos Esqueletos, que gostam de vagar por lá, buscando novos corpos para fazerem parte.",
+        imagem: "assets/ameacas/esqueleto.png",
+        pv: 20, defesa: 8,
+        deslocamento: "9m - 6q",
+        resistencias: "Impacto e Perfuração 5, Transformação 10",
+        vulnerabilidades: "Alma e Químico",
+        imunidades: "Dano de Corte e Sangramento",
+        testesResistencia: { fortitude: 4, reflexos: 5, 
+            vontade: -1 },
+        sentidos: { iniciativa: 5, percepcao: 1, outros: "Visão na Penumbra"},
+        pericias: [
+            {nome: "Furtividade", bonus:5},
+            {nome: "Intimidação", bonus:2},
+            {nome: "Prestidigitação", bonus:5}
+        ],
+        atributos: {forca: 1,
+            destreza: 3,
+            constituicao: 0,
+            poder: 0,
+            inteligencia: 0,
+            sabedoria: 2,
+            carisma: 0
+        },
+        acoes: [
+            {
+                nome: "PADRÃO - Garras X2",
+                bonus: 5, dano: "2d4+2", danoCritico: "4d4+2",
+                tipoDano: "Corte", critico: "10", alcance: null,
+            },
+            {
+                nome: "COMPLETA - Espiral de Lodo",
+                bonus: 5, dano: "2d10",
+                tipoDano: "Transformação",alcance: "Linha de 9m",
+                descricao: "O Esqueleto de Lodo se transforma completamente em um lodo que busca a morte, se lançando em uma linha reta de 9m em uma espiral perfurante. Qualquer ser na linha sofre 2d10 de dano de Transformação (Reflexos DT 6 reduz à metade). O Esqueleto de Lodo se reforma no fim do trajeto."
+            }
+        ],
+        habilidades: [
+            {
+                nome:"LODO FORTALECEDOR",
+                descricao: "O lodo não quer que um de seus usuários caia, por isso, o Esqueleto de Lodo tem cura acelerada 5/Alma e Químico."
+            }
+        ]
+    },
+    //Existido
+    {
+        id: "existido",
+        nome: "Existido",
+        vd: 20,
+        categoria: "comum",
+        elemento: "mente",
+        presencaCaotica: {dt: 6, 
+            danoMental: "2d6", 
+            nexIgnorar: 15},
+        tipo: "Anomalia", tamanho: "Média",
+        descricao: "Existe um ditado sussurrado entre as grandes mentes pensantes do Inexistente, que percorre em todos os lugares, todos os tempos, uma ideia que não pode ser esquecida quando o assunto é tentar desbravar essa outra dimensão assustadora."+
+        "Saber Tudo É Perder Tudo",
+        descricaoLonga: "Uma vez humano, hoje apenas uma casca buscando desesperadamente existir o existido faz o que for possível para continuar sendo observado por alguém consciente."+
+        "Um Existido é alguém que foi longe demais, buscando algo que não pode ser entendido, ultrapassando a barreira da Mente e desbravando o Inexistente, conseguindo entende-lo por completo, porém entender é saber, e saber é perder, e por saber e não conseguir esquecer essa verdade esquecida, ele fica nesse novo estado."+
+        "A única coisa que conseguem fazer é repetir e falar nomes e histórias antigas para serem percebidos, lembrados, para que assim consigam voltar mesmo que por pouco tempo ao nosso Universo, para sair da perturbação eterna que a Mente causa."+
+        "É puramente hipotético, mas um Existido pode ser revertido de seu estado para um ser humano de novo caso algo bloqueie as informações do Inexistente que soube, porém de nada importa, uma vez que soube da verdade esquecida, vai saber de novo, preso eternamente num ciclo de saber e perder.",
+        imagem: "assets/ameacas/existido.png",
+        pv: 35, defesa: 6,
+        deslocamento: "9m - 6q",
+        resistencias: "Balístico, Corte e Impacto 5, Mente 10",
+        vulnerabilidades: "Tempo",
+        testesResistencia: { fortitude: 0, reflexos: -4, 
+            vontade: 5 },
+        sentidos: { iniciativa: 2, percepcao: 4},
+        pericias: [
+            {nome: "Ciências", bonus:6},
+            {nome: "Ocultismo", bonus:6}
+        ],
+        atributos: {forca: 0,
+            destreza: 0,
+            constituicao: 0,
+            poder: 2,
+            inteligencia: 4,
+            sabedoria: 2,
+            carisma: 1
+        },
+        acoes: [
+            {
+                nome: "PADRÃO - Pancada",
+                bonus: 4, dano: "1d4", danoCritico: "2d4",
+                tipoDano: "Impacto", critico: "10", alcance: null
+            },
+            {
+                nome: "LIVRE - Brilho Enlouquecedor",
+                bonus: 5, dano: "2d6",
+                alcance: "Curto",
+                descricao: "Uma vez por rodada, o Existido faz com que seus textos brilhem em um verde forte, fazendo com que todos os seres em alcance Curto sofram 2d6 pontos de dano Mental (Vontade DT 7 reduz a metade)."
+            },
+            {
+                nome: "MOVIMENTO - Fortalecimento Paranormal",
+                bonus: 5, dano: "2d4",
+                tipoDano: "Mente",
+                descricao: " Até o fim da cena, o Existido recebe +1 em testes de Força, Destreza e Constituição e suas pancadas causam +2d4 de dano de Mente. O Existido só pode usar essa habilidade caso alguém tenha falhado em Brilho Enlouquecedor. Essa habilidade pode ser usada várias vezes, acumulando."
+            }
+        ]
+    },
     //Fazendeiro Isolado
     {
         id: "fazendeiro",
@@ -911,6 +1315,213 @@ const AMEACAS = [
             {
                 nome:"RESISILIÊNCIA DO CAMPO",
                 descricao: "Acostumado a resolver os perrengues do dia a dia com as próprias mãos e com a paciência exigida pela natureza, o fazendeiro pode usar Manufatura (fazendeiro) no lugar de perícias baseadas em Força ou Sabedoria."
+            }
+        ]
+    },
+    //Mescla
+    {
+        id: "mescla",
+        nome: "Mescla",
+        vd: 80,
+        categoria: "comum",
+        elemento: "transformacao",
+        elementosComplementares: ["realidade"],
+        presencaCaotica: {dt: 10, 
+            danoMental: "4d6", 
+            nexIgnorar: 35},
+        tipo: "Anomalia", tamanho: "Grande",
+        descricao: "O resultado de um doentio experimento biológico, a Mescla é uma das manifestações mais asquerosas e repulsivas já identificadas no Universo. Uma forma repugnante e curvada do que um dia já foi uma pessoa, alguém que propositalmente se expôs à rotina nojosa de insetos, convivendo e se alimentando com vermes, larvas e seres parasitários em uma busca de uma revelação “natural” do que significa ser humano.",
+        descricaoLonga: "Esse ato de tortura auto infligida lentamente devora qualquer resquício de humanidade além de traços físicos que insistem em sobreviver através da mutação abominável que seu corpo sofre. Uma fusão grotesca entre pessoa e inseto, uma amálgama de membros, longos que terminam em garras e uma pele mesclada entre a carapaça dura de um inseto gigantesco e a carne exposta humana avermelhada. "+
+        "Seus olhos, devorados pela Transformação e moldados pela Realidade, agora buracos fétidos que servem como janelas de morada de larvas enormes e pequenas criaturas asquerosas que habitam e vagam por todo o interior de seu corpo."+
+        "Na superfície do seu corpo é possível enxergar as enormes pústulas e chagas se movendo e contorcendo com o caminhar subcutâneo dos parasitas internos da Mescla, além dos inúmeros carrapatos e sanguessugas em sua camada externa. O cheiro é insuportável, corroendo qualquer ambiente que já tenha passado com um odor fétido capaz de causar desmaios e vômitos à mera exposição momentânea."+
+        "Há relatos daqueles que enxergaram a anomalia como uma silhueta tormentosa voando pelos céus pela propulsão de asas como as de uma mosca gigantesca, enquanto outros relatam visões de um ser alongado com diversos membros como uma centopeia. Independente do ser que eclode a Transformação, a Mescla é um ser repugnante com as intenções análogas à aquilo em que se transformou: proliferar e consumir.",
+        imagem: "assets/ameacas/mescla.png",
+        pv: 100, defesa: 14,
+        deslocamento: "12m - 8q, 12m - 8q Escalada, 9m - 6q Voo",
+        resistencias: "Balístico, Corte, Perfuração 10, Realidade, Transformação 20",
+        vulnerabilidades: "Alma, Fogo e Frio",
+        imunidades: "Químico",
+        testesResistencia: { fortitude: 2, reflexos: 7, 
+            vontade: 3 },
+        sentidos: { iniciativa: 10, percepcao: 2},
+        pericias: [
+            {nome: "Acrobacia", bonus:10},
+            {nome: "Atletismo", bonus:5},
+            {nome: "Furtividade", bonus:10}
+        ],
+        atributos: {forca: 2,
+            destreza: 6,
+            constituicao: 2,
+            poder: 2,
+            inteligencia: -1,
+            sabedoria: 0,
+            carisma: 0
+        },
+        acoes: [
+            {
+                nome: "PADRÃO - Garras X2",
+                bonus: 8, dano: "2d6+5", danoCritico: "3d6+5",
+                tipoDano: "Corte", critico: "9", alcance: null,
+            },
+            {
+                nome: "PADRÃO - Cuspe Ácido",
+                bonus: 8, dano: "3d12", danoCritico: "6d12",
+                tipoDano: "Transformação ou Realidade", critico: "10", alcance: "Curto",
+            },
+            {
+                nome: "LIVRE - Agarrão Nojento",
+                bonus: 10,
+                descricao: "Se acertar dois ataques com suas garras em um ser no mesmo turno, pode tentar agarrar o alvo (1d10+10)."
+            },
+            {
+                nome: "COMPLETA - Camuflagem Sobrenatural",
+                descricao: "Se não estiver sendo visto por nenhuma pessoa ou animal, a Mescla pode se misturar ao ambiente, ficando imóvel e alterando suas cores para que fique sob camuflagem total e recebe +5 em Furtividade."
+            },
+            {
+                nome: "COMPLETA - Incubar Ovos",
+                bonus: 10, dano: "1d4",
+                tipoDano: "Ovos",
+                descricao: "Se estiver agarrando um ser, a Mescla pode usar um ferrão tão fino como uma agulha, oculto em sua língua, para perfurar o ser (+10). Se acertar, o ferrão incuba 1d4 ovos da Mescla (Fortitude DT 3 + 3 para cada ovo, evita a incubação). Um alvo incubado sofre uma versão modificada da doença Sangue Quente, que tem um Estágio IV: ao alcançar esse estágio, uma nova Mescla nasce a partir do corpo da vítima, matando-a de dentro para fora."
+            },
+            {
+                nome: "COMPLETA - Investida Insectoide",
+                descricao: "Se estiver em um local acima de um ser em alcance médio, a Mescla salta na direção desse ser e aterrissa em um espaço adjacente a ele. Isso conta como uma investida, mas a Mescla pode fazer dois ataques de garra contra o alvo."
+            },
+            {
+                nome: "PADRÃO - ",
+                bonus: 5, dano: "", danoCritico: "",
+                tipoDano: "", critico: "", alcance: "",
+                descricao: ""
+            },
+        ],
+        habilidades: [
+            {
+                nome:"FLUIDOS REPUGNANTES",
+                descricao: "Além de serem corrosivos, os fluidos corporais da Mescla causam enjoo e repugnância. Sempre que um ser causa dano corpo a corpo ou em alcance Curto da anomalia, ou sempre que sofre dano de Realidade dela, o ser fica Enjoado por uma rodada (Fortitude DT 8 evita)."
+            },
+            {
+                nome:"PERCEPÇÃO MULTIFACETADA",
+                descricao: "A Mescla não pode ser flanqueada nem surpreendida."
+            }
+        ]
+    },
+    //Midas
+    {
+        id: "midas",
+        nome: "Midas",
+        vd: 40,
+        categoria: "comum",
+        elemento: "transformacao",
+        elementosComplementares: ["espaco"],
+        presencaCaotica: {dt: 6, 
+            danoMental: "3d6", 
+            nexIgnorar: 25},
+        tipo: "Anomalia", tamanho: "Médio",
+        descricao: "Uma anomalia que se formou após o conto de Midas, criada a partir da ganância dos homens em busca de fortunas e que trouxeram a sua morte. Talvez tenham sido enterrados em tesouros em alguma masmorra, talvez tenham sido assassinados por traíras para pegarem as suas riquezas ou apenas ficaram tão obcecados com o dinheiro que esqueceram de cuidar de sua própria saúde.",
+        descricaoLonga: "A sua forma se mostra similar a de uma pessoa comum, porém totalmente formada por moedas e riquezas, onde o mesmo consegue se esconder para captar olhos interessados e assim transforma-los em ouro.",
+        imagem: "assets/ameacas/midas.png",
+        pv: 120, defesa: 11,
+        deslocamento: "9m - 6q de Voo",
+        resistencias: "Balístico, Impacto e Perfurante 5, Transformação 10",
+        vulnerabilidades: "Alma e Químico",
+        imunidades: "Dano de Corte e Sangramento",
+        testesResistencia: { fortitude: 6, reflexos: 2, 
+            vontade: -2 },
+        sentidos: { iniciativa: 0, percepcao: 2},
+        pericias: [
+            {nome: "Enganação", bonus:5},
+            {nome: "Tática", bonus:4},
+            {nome: "Sobrevivência", bonus:4}
+        ],
+        atributos: {forca: 3,
+            destreza: 0,
+            constituicao: 1,
+            poder: 2,
+            inteligencia: 0,
+            sabedoria: 0,
+            carisma: 1
+        },
+        acoes: [
+            {
+                nome: "PADRÃO - Toque do Ouro",
+                bonus: 6, dano: "2d8+5", danoCritico: "3d8+5",
+                tipoDano: "Impacto", critico: "8", alcance: null,
+            },
+            {
+                nome: "REAÇÃO - Reflexo Dourado",
+                dano: "2d10",
+                tipoDano: "Perda de PV",
+                descricao: "Quando é alvo de um ataque corpo a corpo, Midas pode fazer com que seu corpo atinja uma forma reflexiva. Se o ataque foi realizado por uma arma, ela perde 2d10 PV que ignora resistências, se a arma quebrar, se torna ouro, porém inútil em situações de combate. Se o ataque foi feito por um ataque desarmado ou uma arma natural, o ser que realizou o ataque perde 2d10 PV e sente parte de seu corpo virando ouro, se está perda deixar o alvo Morrendo, ele fica Petrificado, se transformando em ouro, continuando Petrificado até Midas ser destruído."
+            }
+        ],
+        habilidades: [
+            {
+                nome:"DINHEIRO A VISTA!",
+                descricao: "O Midas pode se camuflar para parecer algum tipo de dinheiro ou forma de lucro para as pessoas. Enquanto estiver nessa forma, ele fica Petrificado e não pode realizar ações. Um personagem pode fazer um teste de Percepção (DT 10) para notar que a algo diferente com esse dinheiro, notando a transformação. Se ninguém estiver olhando, Midas pode reverter essa transformação e fazer um ataque supressa contra quem o possuía, atacando com vantagem e causa +10 na rolagem de dano."
+            },
+            {
+                nome:"GANÂNCIA ASSASSINA",
+                descricao: "Só matar o Midas não soluciona os problemas, já que a ganância ainda faz parte do ser humano. Quando ele chega a 0 PV, antes de desaparecer, ele deixa algumas moedas e riquezas para trás como um último vestígio de sua natureza, similares a 4d10 pontos de crédito. Porém esses créditos ainda estão sob a sua influência e a pessoa que os pegar vão começar a sofrer sua influência após 1 dia ou 12 horas se gastarem os créditos rapidamente, onde perceberam que seu corpo começa a se moldar, como dedos ou orelhas se transformando lentamente em moedas, onde a cada dia perdem 1d6 PV permanentes. O único jeito de reverter isso e achar os vestígios que gastaram e dar um jeito de destruí-lo!"
+            }
+        ]
+    },
+    //Lembrado
+    {
+        id: "lembrado",
+        nome: "Lembrado",
+        vd: 100,
+        categoria: "desafio",
+        elemento: "mente",
+        presencaCaotica: {dt: 8, 
+            danoMental: "5d6", 
+            nexIgnorar: 40},
+        tipo: "Anomalia", tamanho: "Médio",
+        descricao: "Existem aqueles dentro do Universo que vivem com um grande nível de Exposições em suas mentes. É inevitável que essas pessoas criem uma espécie de resistência psicológica aos traumas gerados pela Mente do Inexistente. Uma barreira mental capaz de suportar as lembranças mais enlouquecedoras.",
+        descricaoLonga: "Mas o que acontece quando essa barreira se quebra, e a Mente o consome por completo? Como uma enxurrada de segredos proibidos, a mente humana se desintegra com as verdades impossíveis e as lembranças do que nunca deveria ser."+
+        "O processo que transformaria alguém em um existido amplificado pela contenção psicológica de uma alta exposição gera uma manifestação ainda mais intensa dentro do Universo: o lembrado."+
+        "Um ser amaldiçoado pelo desespero, que não se importa com a frivolidade da existência, o lembrado aspira apenas se tornar uma história memorável. Gritando o nome que lhe foi entregue pelo Inexistente, os lembrados são capazes de cometer as atrocidades mais absurdas apenas para jamais serem esquecidos.",
+        imagem: "assets/ameacas/lembrado.png",
+        pv: 180, defesa: 12,
+        deslocamento: "9m - 6q",
+        resistencias: "Balístico, Corte e Impacto 10, Mente 20",
+        vulnerabilidades: "Tempo",
+        testesResistencia: { fortitude: 3, reflexos: 3, 
+            vontade: 7 },
+        sentidos: { iniciativa: 4, percepcao: 5},
+        pericias: [
+            {nome: "Ciências", bonus:8},
+            {nome: "Ocultismo", bonus:8}
+        ],
+        atributos: {forca: 1,
+            destreza: 1,
+            constituicao: 1,
+            poder: 1,
+            inteligencia: 4,
+            sabedoria: 1,
+            carisma: 1
+        },
+        acoes: [
+            {
+                nome: "PADRÃO - Pancada X2",
+                bonus: 10, dano: "2d8+5", danoCritico: "3d8+5",
+                tipoDano: "Impacto", critico: "10", alcance: null,
+            },
+            {
+                nome: "PADRÃO - Expandir Aura",
+                dano: "6d6",
+                tipoDano: "Mental", alcance: "Curto",
+                descricao: "O Lembrado expande sua aura. Seres em alcance curto sofrem 6d6 pontos de dano Mental (Vontade DT 10 reduz à metade)."
+            },
+            {
+                nome: "PADRÃO - Roubar Conhecimento",
+                bonus: 8,
+                descricao: "O Lembrado toca em um alvo adjacente, que sente a informação de seus treinamentos sumindo. O alvo tem têm de fazer um teste de Ocultismo oposto ao Lembrado. Se falhar o alvo sofre -2 em uma perícia a escolha do lembrado e o Lembrado recebe +2 nessa mesma perícia até o fim da cena."
+            }
+        ],
+        habilidades: [
+            {
+                nome:"AURA MANIFESTADA",
+                descricao: "O Lembrado é cercado por uma aura dourada de faces flutuantes, que gritam com todos aqueles que se aproximam. Personagens em alcance Curto do lembrado sofrem duas desvantagens em todos os testes."
             }
         ]
     },
@@ -1515,14 +2126,21 @@ const AMEACAS = [
         categoria: "",
         elemento: "",
         elementosComplementares: [""],
-        tipo: "",
-        tamanho: "",
+        presencaCaotica: {dt: 8, 
+            danoMental: "4d6", 
+            nexIgnorar: 0},
+        tipo: "", tamanho: "",
         descricao: "",
-        pv: 20,
-        defesa: 9,
+        descricaoLonga: "",
+        imagem: "assets/ameacas/template.png",
+        verdadeAbsoluta: "",
+        pv: 20, defesa: 9,
         deslocamento: "9m - 6q",
         resistencias: "",
-        testesResistencia: { fortitude: 4, reflexos: 5, vontade: -1 },
+        vulnerabilidades: "",
+        imunidades: "",
+        testesResistencia: { fortitude: 4, reflexos: 5, 
+            vontade: -1 },
         sentidos: { iniciativa: 5, percepcao: 1},
         pericias: [
             {nome: "Furtividade", bonus:5},
@@ -1540,28 +2158,28 @@ const AMEACAS = [
         acoes: [
             {
                 nome: "PADRÃO - ",
-                bonus: 5,
-                dano: "",
+                bonus: 5, dano: "", danoCritico: "",
+                tipoDano: "", critico: "", alcance: "",
                 descricao: ""
             },
             {
                 nome: "PADRÃO - ",
-                bonus: 5,
-                dano: "",
+                bonus: 5, dano: "", danoCritico: "",
+                tipoDano: "", critico: "", alcance: "",
                 descricao: ""
             },
             {
                 nome: "PADRÃO - ",
-                bonus: 5,
-                dano: "",
+                bonus: 5, dano: "", danoCritico: "",
+                tipoDano: "", critico: "", alcance: "",
                 descricao: ""
             },
             {
                 nome: "PADRÃO - ",
-                bonus: 5,
-                dano: "",
+                bonus: 5, dano: "", danoCritico: "",
+                tipoDano: "", critico: "", alcance: "",
                 descricao: ""
-            }
+            },
         ],
         habilidades: [
             {

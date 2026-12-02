@@ -432,40 +432,6 @@
     color: var(--site-accent);
 }
 
-.cp-condicoes-checklist {
-    display: flex;
-
-    flex-wrap: wrap;
-
-    gap: 8px 16px;
-
-    margin-top: 10px;
-
-    padding: 12px 14px;
-
-    background: #090909;
-
-    border: 1px solid #1c1c1c;
-}
-
-.cp-condicao-check {
-    display: flex;
-
-    align-items: center;
-
-    gap: 6px;
-
-    font-size: 12px;
-
-    color: #999;
-
-    flex: 0 0 auto;
-}
-
-.cp-condicao-check input:disabled + * {
-    opacity: 0.4;
-}
-
 .cp-efeito-secundario-toggle {
     display: flex;
 
